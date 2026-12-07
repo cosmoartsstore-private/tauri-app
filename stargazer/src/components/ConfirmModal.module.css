@@ -1,0 +1,77 @@
+/* 確認文の末尾1～2文字だけが孤立しない幅を確保する。 */
+.message-dialog {
+  max-width: 480px;
+}
+
+.modal-message {
+  color: var(--text-default);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  white-space: pre-wrap;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-btn-cancel {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: var(--button-secondary-bg);
+  color: var(--text-default);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.17s ease;
+}
+
+.modal-btn-cancel:hover {
+  background-color: var(--button-secondary-hover-bg);
+}
+
+.modal-btn-action {
+  padding: 8px 20px;
+}
+
+.modal-btn-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .modal-message {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .modal-buttons {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   Skyblue テーマ上書き
+   ======================================== */
+
+:global([data-theme="skyblue"]) .modal-message {
+  color: var(--text-default);
+}
+
+:global([data-theme="skyblue"]) .modal-btn-cancel {
+  background-color: var(--button-secondary-bg);
+  color: var(--text-default);
+  border-color: var(--border-default);
+}
+
+:global([data-theme="skyblue"]) .modal-btn-cancel:hover {
+  background-color: var(--button-secondary-hover-bg);
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Polaris",
+  "version": "1.0.0",
+  "identifier": "com.cosmoartsstore.polaris",
+  "build": {
+    "beforeBuildCommand": "",
+    "frontendDist": null
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": ["THIRD_PARTY_LICENSES.txt"],
+    "publisher": "CosmoArtsStore",
+    "copyright": "Copyright (c) CosmoArtsStore",
+    "shortDescription": "VRChat ログを自動退避する常駐バックアップツール",
+    "longDescription": "Polaris は VRChat の終了を検知し、出力ログが消去・上書きされる前にローカルフォルダへ自動バックアップするヘッドレス常駐ツールです。",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      },
+      "nsis": {
+        "template": "windows/installer.nsi",
+        "installerHooks": "windows/hooks.nsi",
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": ["Japanese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

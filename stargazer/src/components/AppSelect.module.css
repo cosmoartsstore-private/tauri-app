@@ -1,0 +1,183 @@
+/* =====================================================
+   AppSelect CSS Module
+   Radix Select の共通表示を扱う。
+   ===================================================== */
+
+.app-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--text-heading);
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-input, var(--border-default));
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+
+.app-select__trigger:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  background-color: var(--surface-panel-muted);
+}
+
+.app-select__trigger:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(var(--theme-accent-rgb, 88, 101, 242), 0.2);
+}
+
+.app-select__trigger[data-placeholder] {
+  color: var(--text-muted);
+}
+
+.app-select__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-select__icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.app-select__trigger[data-state="open"] .app-select__icon {
+  transform: rotate(180deg);
+}
+
+.app-select__content {
+  overflow: hidden;
+  width: var(--radix-select-trigger-width);
+  min-width: var(--radix-select-trigger-width);
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  z-index: 9999;
+}
+
+.app-select__viewport {
+  padding: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.app-select__item {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-default);
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.1s;
+}
+
+.app-select__item:hover,
+.app-select__item[data-highlighted] {
+  background-color: var(--surface-hover);
+  color: var(--text-heading);
+}
+
+.app-select__item[data-state="checked"] {
+  background-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.15);
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+/* =====================================================
+   ダークテーマ: コントラスト補強
+   ===================================================== */
+
+:global([data-theme="dark"]) .app-select__trigger {
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #f2f3f5;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+:global([data-theme="dark"]) .app-select__trigger:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+:global([data-theme="dark"]) .app-select__content {
+  background-color: #18191c;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+}
+
+:global([data-theme="dark"]) .app-select__item {
+  color: #dcddde;
+}
+
+:global([data-theme="dark"]) .app-select__item:hover,
+:global([data-theme="dark"]) .app-select__item[data-highlighted] {
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+:global([data-theme="dark"]) .app-select__item[data-state="checked"] {
+  background-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.22);
+  color: #fff;
+}
+
+/* =====================================================
+   Skyblue テーマ
+   ===================================================== */
+
+:global([data-theme="skyblue"]) .app-select__trigger {
+  background: #ffffff;
+  border: 1px solid var(--border-input, rgba(70, 140, 210, 0.42));
+  color: #152942;
+}
+
+:global([data-theme="skyblue"]) .app-select__trigger:disabled {
+  background: hsl(var(--theme-check-hue, 204) 30% 92%);
+  color: hsl(var(--theme-check-hue, 204) 30% 40%);
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .app-select__trigger:hover:not(:disabled) {
+  border-color: #4a8ec8;
+  background: #f8fbff;
+}
+
+:global([data-theme="skyblue"]) .app-select__trigger:focus {
+  border-color: #4a8ec8;
+  box-shadow: 0 0 0 2px rgba(74, 142, 200, 0.2);
+}
+
+:global([data-theme="skyblue"]) .app-select__content {
+  background: #ffffff;
+  border: 1px solid rgba(70, 140, 210, 0.3);
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.15);
+}
+
+:global([data-theme="skyblue"]) .app-select__item {
+  color: #1e3a5f;
+}
+
+:global([data-theme="skyblue"]) .app-select__item:hover,
+:global([data-theme="skyblue"]) .app-select__item[data-highlighted] {
+  background: #eef7fd;
+  color: #152942;
+}
+
+:global([data-theme="skyblue"]) .app-select__item[data-state="checked"] {
+  background: #deedf7;
+  color: #152942;
+  font-weight: 600;
+}

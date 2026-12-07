@@ -1,0 +1,264 @@
+.match-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.match-rotation-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.match-rotation-group {
+  display: grid;
+  grid-template-columns: minmax(72px, max-content) 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.match-rotation-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.match-chip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.match-chip-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-weight: 700;
+}
+
+.match-chip-rank {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.match-chip-ng-reason {
+  flex: 1 0 100%;
+  color: var(--text-danger);
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.match-chip-first {
+  background: rgba(245, 196, 0, 0.18);
+  border-color: rgba(245, 196, 0, 0.46);
+  color: #f6d65e;
+}
+
+.match-chip-second {
+  background: rgba(168, 168, 168, 0.17);
+  border-color: rgba(188, 188, 188, 0.42);
+  color: #d2d5dc;
+}
+
+.match-chip-third {
+  background: rgba(173, 111, 45, 0.22);
+  border-color: rgba(205, 139, 64, 0.44);
+  color: #d69b5a;
+}
+
+.match-chip-flat {
+  background: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.16);
+  border-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.36);
+  color: #b8bdfc;
+}
+
+.match-chip-outside {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+}
+
+.match-chip-ng {
+  background: rgba(237, 66, 69, 0.16);
+  border-color: rgba(237, 66, 69, 0.45);
+  color: var(--text-danger);
+}
+
+.applicant-assignment-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.applicant-assignment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  align-items: baseline;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.applicant-assignment-name {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.applicant-assignment-id {
+  color: var(--text-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.applicant-assignment-rank {
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.applicant-assignment-ng-reason {
+  flex: 1 1 100%;
+  color: var(--text-danger);
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.applicant-assignment-first {
+  background: rgba(245, 196, 0, 0.16);
+  border-color: rgba(245, 196, 0, 0.42);
+  color: #f6d65e;
+}
+
+.applicant-assignment-second {
+  background: rgba(168, 168, 168, 0.15);
+  border-color: rgba(188, 188, 188, 0.38);
+  color: #d2d5dc;
+}
+
+.applicant-assignment-third {
+  background: rgba(173, 111, 45, 0.2);
+  border-color: rgba(205, 139, 64, 0.4);
+  color: #d69b5a;
+}
+
+.applicant-assignment-flat {
+  background: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.14);
+  border-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.34);
+  color: #b8bdfc;
+}
+
+.applicant-assignment-outside {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+}
+
+.applicant-assignment-ng {
+  background: rgba(237, 66, 69, 0.16);
+  border-color: rgba(237, 66, 69, 0.45);
+  color: var(--text-danger);
+}
+
+/* skyblue の白い結果パネルでは、順位ごとの識別を不透明な面と濃い文字で保つ。 */
+:global([data-theme="skyblue"]) .match-chip-rank,
+:global([data-theme="skyblue"]) .applicant-assignment-rank {
+  background: #d8e7f2;
+  color: #294c68;
+}
+
+:global([data-theme="skyblue"]) .match-chip-first,
+:global([data-theme="skyblue"]) .applicant-assignment-first {
+  background: #fff1c7;
+  border-color: #d7a400;
+  color: #754900;
+}
+
+:global([data-theme="skyblue"]) .match-chip-second,
+:global([data-theme="skyblue"]) .applicant-assignment-second {
+  background: #eef2f6;
+  border-color: #8b98a6;
+  color: #344353;
+}
+
+:global([data-theme="skyblue"]) .match-chip-third,
+:global([data-theme="skyblue"]) .applicant-assignment-third {
+  background: #f7e3d0;
+  border-color: #bd7b3c;
+  color: #75401a;
+}
+
+:global([data-theme="skyblue"]) .match-chip-flat,
+:global([data-theme="skyblue"]) .applicant-assignment-flat {
+  background: #e0e7ff;
+  border-color: #7488cf;
+  color: #34477d;
+}
+
+:global([data-theme="skyblue"]) .match-chip-outside,
+:global([data-theme="skyblue"]) .applicant-assignment-outside {
+  background: #eef6fb;
+  border-color: #9abbd2;
+  color: #3d607b;
+}
+
+:global([data-theme="skyblue"]) .match-chip-ng,
+:global([data-theme="skyblue"]) .applicant-assignment-ng {
+  background: #fde8e8;
+  border-color: #bf5255;
+  color: #98272b;
+}
+
+:global([data-theme="skyblue"]) .applicant-assignment-id {
+  color: #53718b;
+}
+
+.cast-result-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .match-rotation-group {
+    grid-template-columns: 1fr;
+  }
+
+  .match-rotation-label {
+    justify-self: start;
+  }
+
+  .applicant-assignment {
+    grid-template-columns: 1fr;
+  }
+}

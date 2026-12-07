@@ -1,0 +1,2846 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/coverage",
+      "!target",
+      "!**/src-tauri/gen",
+      "!**/.AgentWorkSpace",
+      "!**/.yomiyasu",
+      "!**/docs",
+      "!**/*.md"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "cssModules": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "project": "recommended",
+      "react": "recommended",
+      "test": "recommended"
+    },
+    "rules": {
+      "preset": "recommended",
+      "complexity": {
+        "noImportantStyles": "error",
+        "noForEach": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedImports": "error",
+        "useHookAtTopLevel": "error",
+        "useExhaustiveDependencies": "warn"
+      },
+      "style": {
+        "useConst": "error",
+        "useAtIndex": "error",
+        "noNonNullAssertion": "error",
+        "noDescendingSpecificity": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noDebugger": "error",
+        "noDoubleEquals": {
+          "level": "error",
+          "options": {
+            "ignoreNull": false
+          }
+        },
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["warn", "error"]
+          }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["*/src/**/*.ts", "*/src/**/*.tsx"],
+      "formatter": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["*/src/testing/**/*.ts", "*/src/testing/**/*.tsx", "*/src/testing/**/*.cjs"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/messages/**/*.ts",
+        "*/src/messages/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/hooks",
+                      "@/hooks/**",
+                      "../hooks",
+                      "../hooks/**",
+                      "../../hooks",
+                      "../../hooks/**",
+                      "../../../hooks",
+                      "../../../hooks/**",
+                      "../../../../hooks",
+                      "../../../../hooks/**"
+                    ],
+                    "message": "上位の hooks レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/stores",
+                      "@/stores/**",
+                      "../stores",
+                      "../stores/**",
+                      "../../stores",
+                      "../../stores/**",
+                      "../../../stores",
+                      "../../../stores/**",
+                      "../../../../stores",
+                      "../../../../stores/**"
+                    ],
+                    "message": "上位の stores レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/lib",
+                      "@/lib/**",
+                      "../lib",
+                      "../lib/**",
+                      "../../lib",
+                      "../../lib/**",
+                      "../../../lib",
+                      "../../../lib/**",
+                      "../../../../lib",
+                      "../../../../lib/**"
+                    ],
+                    "message": "上位の lib レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/utils",
+                      "@/utils/**",
+                      "../utils",
+                      "../utils/**",
+                      "../../utils",
+                      "../../utils/**",
+                      "../../../utils",
+                      "../../../utils/**",
+                      "../../../../utils",
+                      "../../../../utils/**"
+                    ],
+                    "message": "上位の utils レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/config",
+                      "@/config/**",
+                      "../config",
+                      "../config/**",
+                      "../../config",
+                      "../../config/**",
+                      "../../../config",
+                      "../../../config/**",
+                      "../../../../config",
+                      "../../../../config/**"
+                    ],
+                    "message": "messages から config を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/types",
+                      "@/types/**",
+                      "../types",
+                      "../types/**",
+                      "../../types",
+                      "../../types/**",
+                      "../../../types",
+                      "../../../types/**",
+                      "../../../../types",
+                      "../../../../types/**"
+                    ],
+                    "message": "messages から types を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/styles",
+                      "@/styles/**",
+                      "../styles",
+                      "../styles/**",
+                      "../../styles",
+                      "../../styles/**",
+                      "../../../styles",
+                      "../../../styles/**",
+                      "../../../../styles",
+                      "../../../../styles/**"
+                    ],
+                    "message": "messages から styles を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/assets",
+                      "@/assets/**",
+                      "../assets",
+                      "../assets/**",
+                      "../../assets",
+                      "../../assets/**",
+                      "../../../assets",
+                      "../../../assets/**",
+                      "../../../../assets",
+                      "../../../../assets/**"
+                    ],
+                    "message": "messages から assets を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": ["../*", "../**"],
+                    "message": "messages から他モジュールを参照しないでください。"
+                  },
+                  {
+                    "group": ["@tauri-apps/*", "@tauri-apps/**"],
+                    "message": "純粋層（messages / types / config / utils）から Tauri API を直接参照しないでください。lib または features/*/api 経由にしてください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/types/**/*.ts",
+        "*/src/types/**/*.tsx",
+        "*/src/config/**/*.ts",
+        "*/src/config/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/hooks",
+                      "@/hooks/**",
+                      "../hooks",
+                      "../hooks/**",
+                      "../../hooks",
+                      "../../hooks/**",
+                      "../../../hooks",
+                      "../../../hooks/**",
+                      "../../../../hooks",
+                      "../../../../hooks/**"
+                    ],
+                    "message": "上位の hooks レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/stores",
+                      "@/stores/**",
+                      "../stores",
+                      "../stores/**",
+                      "../../stores",
+                      "../../stores/**",
+                      "../../../stores",
+                      "../../../stores/**",
+                      "../../../../stores",
+                      "../../../../stores/**"
+                    ],
+                    "message": "上位の stores レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/lib",
+                      "@/lib/**",
+                      "../lib",
+                      "../lib/**",
+                      "../../lib",
+                      "../../lib/**",
+                      "../../../lib",
+                      "../../../lib/**",
+                      "../../../../lib",
+                      "../../../../lib/**"
+                    ],
+                    "message": "上位の lib レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/utils",
+                      "@/utils/**",
+                      "../utils",
+                      "../utils/**",
+                      "../../utils",
+                      "../../utils/**",
+                      "../../../utils",
+                      "../../../utils/**",
+                      "../../../../utils",
+                      "../../../../utils/**"
+                    ],
+                    "message": "上位の utils レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": ["@tauri-apps/*", "@tauri-apps/**"],
+                    "message": "純粋層（messages / types / config / utils）から Tauri API を直接参照しないでください。lib または features/*/api 経由にしてください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/utils/**/*.ts",
+        "*/src/utils/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/hooks",
+                      "@/hooks/**",
+                      "../hooks",
+                      "../hooks/**",
+                      "../../hooks",
+                      "../../hooks/**",
+                      "../../../hooks",
+                      "../../../hooks/**",
+                      "../../../../hooks",
+                      "../../../../hooks/**"
+                    ],
+                    "message": "上位の hooks レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/stores",
+                      "@/stores/**",
+                      "../stores",
+                      "../stores/**",
+                      "../../stores",
+                      "../../stores/**",
+                      "../../../stores",
+                      "../../../stores/**",
+                      "../../../../stores",
+                      "../../../../stores/**"
+                    ],
+                    "message": "上位の stores レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/lib",
+                      "@/lib/**",
+                      "../lib",
+                      "../lib/**",
+                      "../../lib",
+                      "../../lib/**",
+                      "../../../lib",
+                      "../../../lib/**",
+                      "../../../../lib",
+                      "../../../../lib/**"
+                    ],
+                    "message": "上位の lib レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": ["@tauri-apps/*", "@tauri-apps/**"],
+                    "message": "純粋層（messages / types / config / utils）から Tauri API を直接参照しないでください。lib または features/*/api 経由にしてください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/lib/**/*.ts",
+        "*/src/lib/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/hooks",
+                      "@/hooks/**",
+                      "../hooks",
+                      "../hooks/**",
+                      "../../hooks",
+                      "../../hooks/**",
+                      "../../../hooks",
+                      "../../../hooks/**",
+                      "../../../../hooks",
+                      "../../../../hooks/**"
+                    ],
+                    "message": "上位の hooks レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/stores",
+                      "@/stores/**",
+                      "../stores",
+                      "../stores/**",
+                      "../../stores",
+                      "../../stores/**",
+                      "../../../stores",
+                      "../../../stores/**",
+                      "../../../../stores",
+                      "../../../../stores/**"
+                    ],
+                    "message": "上位の stores レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/stores/**/*.ts",
+        "*/src/stores/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/hooks",
+                      "@/hooks/**",
+                      "../hooks",
+                      "../hooks/**",
+                      "../../hooks",
+                      "../../hooks/**",
+                      "../../../hooks",
+                      "../../../hooks/**",
+                      "../../../../hooks",
+                      "../../../../hooks/**"
+                    ],
+                    "message": "上位の hooks レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/hooks/**/*.ts",
+        "*/src/hooks/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/components",
+                      "@/components/**",
+                      "../components",
+                      "../components/**",
+                      "../../components",
+                      "../../components/**",
+                      "../../../components",
+                      "../../../components/**",
+                      "../../../../components",
+                      "../../../../components/**"
+                    ],
+                    "message": "上位の components レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/stores",
+                      "@/stores/**",
+                      "../stores",
+                      "../stores/**",
+                      "../../stores",
+                      "../../stores/**",
+                      "../../../stores",
+                      "../../../stores/**",
+                      "../../../../stores",
+                      "../../../../stores/**"
+                    ],
+                    "message": "ストア専用フックは stores/ にコロケーションしてください。hooks/ から stores を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/components/**/*.ts",
+        "*/src/components/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features",
+                      "@/features/**",
+                      "../features",
+                      "../features/**",
+                      "../../features",
+                      "../../features/**",
+                      "../../../features",
+                      "../../../features/**",
+                      "../../../../features",
+                      "../../../../features/**"
+                    ],
+                    "message": "上位の features レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/features/**/*.ts",
+        "*/src/features/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "*/src/app/**/*.ts",
+        "*/src/app/**/*.tsx",
+        "*/src/main.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stellarecord/src/features/analyze/**/*.ts",
+        "stellarecord/src/features/analyze/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/archive",
+                      "@/features/archive/**",
+                      "../../archive",
+                      "../../archive/**",
+                      "../../../archive",
+                      "../../../archive/**",
+                      "@/features/database",
+                      "@/features/database/**",
+                      "../../database",
+                      "../../database/**",
+                      "../../../database",
+                      "../../../database/**",
+                      "@/features/registry",
+                      "@/features/registry/**",
+                      "../../registry",
+                      "../../registry/**",
+                      "../../../registry",
+                      "../../../registry/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stellarecord/src/features/archive/**/*.ts",
+        "stellarecord/src/features/archive/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/analyze",
+                      "@/features/analyze/**",
+                      "../../analyze",
+                      "../../analyze/**",
+                      "../../../analyze",
+                      "../../../analyze/**",
+                      "@/features/database",
+                      "@/features/database/**",
+                      "../../database",
+                      "../../database/**",
+                      "../../../database",
+                      "../../../database/**",
+                      "@/features/registry",
+                      "@/features/registry/**",
+                      "../../registry",
+                      "../../registry/**",
+                      "../../../registry",
+                      "../../../registry/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stellarecord/src/features/database/**/*.ts",
+        "stellarecord/src/features/database/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/analyze",
+                      "@/features/analyze/**",
+                      "../../analyze",
+                      "../../analyze/**",
+                      "../../../analyze",
+                      "../../../analyze/**",
+                      "@/features/archive",
+                      "@/features/archive/**",
+                      "../../archive",
+                      "../../archive/**",
+                      "../../../archive",
+                      "../../../archive/**",
+                      "@/features/registry",
+                      "@/features/registry/**",
+                      "../../registry",
+                      "../../registry/**",
+                      "../../../registry",
+                      "../../../registry/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stellarecord/src/features/registry/**/*.ts",
+        "stellarecord/src/features/registry/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/analyze",
+                      "@/features/analyze/**",
+                      "../../analyze",
+                      "../../analyze/**",
+                      "../../../analyze",
+                      "../../../analyze/**",
+                      "@/features/archive",
+                      "@/features/archive/**",
+                      "../../archive",
+                      "../../archive/**",
+                      "../../../archive",
+                      "../../../archive/**",
+                      "@/features/database",
+                      "@/features/database/**",
+                      "../../database",
+                      "../../database/**",
+                      "../../../database",
+                      "../../../database/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stellarecord/src/features/settings/**/*.ts",
+        "stellarecord/src/features/settings/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/analyze",
+                      "@/features/analyze/**",
+                      "../../analyze",
+                      "../../analyze/**",
+                      "../../../analyze",
+                      "../../../analyze/**",
+                      "@/features/archive",
+                      "@/features/archive/**",
+                      "../../archive",
+                      "../../archive/**",
+                      "../../../archive",
+                      "../../../archive/**",
+                      "@/features/database",
+                      "@/features/database/**",
+                      "../../database",
+                      "../../database/**",
+                      "../../../database",
+                      "../../../database/**",
+                      "@/features/registry",
+                      "@/features/registry/**",
+                      "../../registry",
+                      "../../registry/**",
+                      "../../../registry",
+                      "../../../registry/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "mira/src/features/calendar/**/*.ts",
+        "mira/src/features/calendar/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/debug",
+                      "@/features/debug/**",
+                      "../../debug",
+                      "../../debug/**",
+                      "../../../debug",
+                      "../../../debug/**",
+                      "@/features/home",
+                      "@/features/home/**",
+                      "../../home",
+                      "../../home/**",
+                      "../../../home",
+                      "../../../home/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "mira/src/features/debug/**/*.ts",
+        "mira/src/features/debug/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/calendar",
+                      "@/features/calendar/**",
+                      "../../calendar",
+                      "../../calendar/**",
+                      "../../../calendar",
+                      "../../../calendar/**",
+                      "@/features/home",
+                      "@/features/home/**",
+                      "../../home",
+                      "../../home/**",
+                      "../../../home",
+                      "../../../home/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "mira/src/features/home/**/*.ts",
+        "mira/src/features/home/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/calendar",
+                      "@/features/calendar/**",
+                      "../../calendar",
+                      "../../calendar/**",
+                      "../../../calendar",
+                      "../../../calendar/**",
+                      "@/features/debug",
+                      "@/features/debug/**",
+                      "../../debug",
+                      "../../debug/**",
+                      "../../../debug",
+                      "../../../debug/**",
+                      "@/features/settings",
+                      "@/features/settings/**",
+                      "../../settings",
+                      "../../settings/**",
+                      "../../../settings",
+                      "../../../settings/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "mira/src/features/settings/**/*.ts",
+        "mira/src/features/settings/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/calendar",
+                      "@/features/calendar/**",
+                      "../../calendar",
+                      "../../calendar/**",
+                      "../../../calendar",
+                      "../../../calendar/**",
+                      "@/features/debug",
+                      "@/features/debug/**",
+                      "../../debug",
+                      "../../debug/**",
+                      "../../../debug",
+                      "../../../debug/**",
+                      "@/features/home",
+                      "@/features/home/**",
+                      "../../home",
+                      "../../home/**",
+                      "../../../home",
+                      "../../../home/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/applicants/**/*.ts",
+        "stargazer/src/features/applicants/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/attendance/**/*.ts",
+        "stargazer/src/features/attendance/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/cast-management/**/*.ts",
+        "stargazer/src/features/cast-management/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/event-management/**/*.ts",
+        "stargazer/src/features/event-management/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/guide/**/*.ts",
+        "stargazer/src/features/guide/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/import/**/*.ts",
+        "stargazer/src/features/import/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/lottery/**/*.ts",
+        "stargazer/src/features/lottery/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/matching/**/*.ts",
+        "stargazer/src/features/matching/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/ng-management/**/*.ts",
+        "stargazer/src/features/ng-management/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/tweet",
+                      "@/features/tweet/**",
+                      "../../tweet",
+                      "../../tweet/**",
+                      "../../../tweet",
+                      "../../../tweet/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "stargazer/src/features/tweet/**/*.ts",
+        "stargazer/src/features/tweet/**/*.tsx",
+        "!**/src/**/*.test.ts",
+        "!**/src/**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app",
+                      "@/app/**",
+                      "../app",
+                      "../app/**",
+                      "../../app",
+                      "../../app/**",
+                      "../../../app",
+                      "../../../app/**",
+                      "../../../../app",
+                      "../../../../app/**"
+                    ],
+                    "message": "上位の app レイヤを参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/testing",
+                      "@/testing/**",
+                      "../testing",
+                      "../testing/**",
+                      "../../testing",
+                      "../../testing/**",
+                      "../../../testing",
+                      "../../../testing/**",
+                      "../../../../testing",
+                      "../../../../testing/**"
+                    ],
+                    "message": "本番コードから testing を参照しないでください。"
+                  },
+                  {
+                    "group": [
+                      "@/features/applicants",
+                      "@/features/applicants/**",
+                      "../../applicants",
+                      "../../applicants/**",
+                      "../../../applicants",
+                      "../../../applicants/**",
+                      "@/features/attendance",
+                      "@/features/attendance/**",
+                      "../../attendance",
+                      "../../attendance/**",
+                      "../../../attendance",
+                      "../../../attendance/**",
+                      "@/features/cast-management",
+                      "@/features/cast-management/**",
+                      "../../cast-management",
+                      "../../cast-management/**",
+                      "../../../cast-management",
+                      "../../../cast-management/**",
+                      "@/features/event-management",
+                      "@/features/event-management/**",
+                      "../../event-management",
+                      "../../event-management/**",
+                      "../../../event-management",
+                      "../../../event-management/**",
+                      "@/features/guide",
+                      "@/features/guide/**",
+                      "../../guide",
+                      "../../guide/**",
+                      "../../../guide",
+                      "../../../guide/**",
+                      "@/features/import",
+                      "@/features/import/**",
+                      "../../import",
+                      "../../import/**",
+                      "../../../import",
+                      "../../../import/**",
+                      "@/features/lottery",
+                      "@/features/lottery/**",
+                      "../../lottery",
+                      "../../lottery/**",
+                      "../../../lottery",
+                      "../../../lottery/**",
+                      "@/features/matching",
+                      "@/features/matching/**",
+                      "../../matching",
+                      "../../matching/**",
+                      "../../../matching",
+                      "../../../matching/**",
+                      "@/features/ng-management",
+                      "@/features/ng-management/**",
+                      "../../ng-management",
+                      "../../ng-management/**",
+                      "../../../ng-management",
+                      "../../../ng-management/**"
+                    ],
+                    "message": "他 feature への直接依存は禁止です。共有層または app 層経由で構成してください。"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

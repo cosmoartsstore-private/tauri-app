@@ -1,0 +1,1252 @@
+/* ========================================
+   出席管理ページ
+   ======================================== */
+
+.attendance-page {
+  --attendance-surface: var(--surface-panel);
+  --attendance-surface-raised: var(--surface-panel-muted);
+  --attendance-surface-deep: var(--surface-panel);
+  --attendance-records-bg: #14141b;
+  --attendance-sticky-bg: #1b1b23;
+  --attendance-sticky-head-bg: #111117;
+  --attendance-border: var(--border-default);
+  --attendance-border-strong: rgba(255, 255, 255, 0.18);
+  --attendance-grid: #2e3542;
+  --attendance-text: var(--text-heading);
+  --attendance-muted: var(--text-muted);
+  /* 出席状態色はテーマカスタマイズから分離し、共通の有効状態色で固定する。 */
+  --attendance-accent: var(--semantic-active-green);
+  --attendance-accent-text: var(--semantic-active-green);
+  --attendance-present: var(--semantic-active-green);
+  --attendance-present-contrast: #ffffff;
+  --attendance-empty-bg: var(--surface-panel);
+  --attendance-absent-icon: #8b94a3;
+}
+
+.attendance-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+  margin-bottom: 18px;
+  background: var(--attendance-surface-deep);
+  border: 1px solid var(--attendance-border);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.attendance-tab {
+  min-width: 112px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--attendance-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s,
+    box-shadow 0.12s;
+}
+
+.attendance-tab:hover {
+  color: var(--attendance-text);
+  background: var(--attendance-empty-bg);
+}
+
+.attendance-tab-active {
+  background: var(--attendance-surface-raised);
+  border-color: var(--attendance-border-strong);
+  color: var(--attendance-text);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.attendance-tab:focus-visible {
+  outline: 2px solid var(--attendance-accent);
+  outline-offset: 2px;
+}
+
+.attendance-tab-content {
+  min-width: 0;
+}
+
+.records-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.attendance-count-text {
+  display: inline;
+  color: var(--attendance-text);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── 出席設定タブ ── */
+
+.setup-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.setup-counter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.setup-count-present {
+  color: var(--attendance-accent-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setup-count-present::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--attendance-accent);
+  flex-shrink: 0;
+}
+
+.setup-count-absent {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.setup-count-absent::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.setup-bulk-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.setup-bulk-present,
+.setup-bulk-absent {
+  padding: 7px 18px;
+  border-radius: 6px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+}
+
+.setup-bulk-present:active,
+.setup-bulk-absent:active {
+  transform: scale(0.97);
+}
+
+.setup-bulk-present {
+  background: var(--attendance-present);
+  color: var(--attendance-present-contrast);
+  font-weight: 800;
+}
+
+.setup-bulk-absent {
+  border: 1px solid var(--attendance-border-strong);
+  background: var(--attendance-surface-raised);
+  color: var(--attendance-text);
+}
+
+.setup-bulk-present:hover {
+  filter: brightness(0.94);
+}
+
+button.attendance-record-button {
+  border: 1px solid var(--semantic-active-green);
+  background-color: var(--semantic-active-green);
+  /* 保存モーダルはページ外へポータル表示されるため、ページ内変数へ依存させない。 */
+  color: #ffffff;
+  font-weight: 800;
+}
+
+button.attendance-record-button:hover:not(:disabled) {
+  background-color: var(--semantic-active-green);
+  filter: brightness(0.94);
+}
+
+button.attendance-record-button:focus-visible {
+  outline: 2px solid var(--semantic-active-green);
+  outline-offset: 2px;
+}
+
+.setup-bulk-absent:hover {
+  border-color: var(--accent-primary);
+  background: var(--attendance-empty-bg);
+}
+
+/* 記録ボタンエリア */
+.setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.setup-record-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border-default);
+}
+
+/* 左右2column */
+.setup-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.setup-col {
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 200px;
+}
+
+.setup-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface-panel);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.setup-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.setup-col-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.setup-col-badge-present {
+  background: var(--attendance-present);
+  color: var(--attendance-present-contrast);
+  font-weight: 800;
+}
+
+.setup-col-badge-absent {
+  background: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+.setup-col-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: calc(100vh - 360px);
+  overflow-y: auto;
+}
+
+.setup-col-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px 0;
+  margin: 0;
+}
+
+/* グループブロック */
+.setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.setup-group + .setup-group {
+  border-top: 1px solid var(--border-default);
+}
+
+.setup-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 2px;
+}
+
+/* チップ */
+.setup-chip-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.setup-chip {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+  font-family: inherit;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.setup-chip:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.setup-chip:active {
+  transform: scale(0.96);
+}
+
+.setup-chip-present {
+  background: var(--attendance-present);
+  color: var(--attendance-present-contrast);
+  border-color: var(--attendance-present);
+  font-weight: 800;
+}
+
+.setup-chip-wait {
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--attendance-muted);
+  border: 1px dashed var(--attendance-border);
+  opacity: 0.56;
+}
+
+.setup-chip-wait:hover {
+  border-style: solid;
+  opacity: 0.76;
+}
+
+.setup-chip-wait::after {
+  content: attr(data-status-label);
+  margin-left: 12px;
+  color: var(--attendance-muted);
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+.setup-chip-wait-selected {
+  justify-content: space-between;
+  background: var(--surface-panel-muted);
+  color: var(--attendance-text);
+  border: 1px solid var(--attendance-border);
+  opacity: 1;
+}
+
+.setup-chip-wait-selected:hover {
+  border-color: var(--attendance-border-strong);
+  border-style: solid;
+  opacity: 1;
+}
+
+.setup-chip-wait-selected::after {
+  content: attr(data-status-label);
+  margin-left: 12px;
+  color: var(--attendance-muted);
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.72;
+}
+
+.setup-chip-wait::after,
+.setup-chip-wait-selected::after {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ── 出席記録タブ ── */
+
+.records-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  background: var(--attendance-records-bg);
+  border: 1px solid var(--attendance-border);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.records-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 14px 18px;
+  background: var(--attendance-surface-raised);
+  border-bottom: 1px solid var(--attendance-border);
+}
+
+.records-title {
+  margin: 0;
+  color: var(--attendance-text);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.records-summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  background: var(--attendance-present);
+  border: 1px solid var(--attendance-present);
+  border-radius: 999px;
+  color: var(--attendance-present-contrast);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.attendance-matrix-wrap {
+  min-width: 0;
+  max-height: clamp(320px, calc(100vh - 310px), 760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background: var(--attendance-records-bg);
+  border: none;
+  border-radius: 0;
+  isolation: isolate;
+}
+
+.attendance-matrix {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--attendance-records-bg);
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.attendance-matrix th,
+.attendance-matrix td {
+  box-sizing: border-box;
+  height: 47px;
+  border-bottom: 1px solid var(--attendance-grid);
+  padding: 11px 16px;
+  white-space: nowrap;
+}
+
+.attendance-matrix tbody tr:last-child td,
+.attendance-matrix tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.attendance-matrix thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 46px;
+  background: var(--attendance-sticky-head-bg);
+  color: var(--attendance-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-shadow: inset 0 -1px 0 var(--attendance-grid);
+}
+
+.attendance-matrix-cast-head,
+.attendance-matrix-cast-name {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 168px;
+  min-width: 168px;
+  max-width: 168px;
+  border-right: 1px solid var(--attendance-grid);
+  background: var(--attendance-sticky-bg);
+  text-align: left;
+}
+
+.attendance-matrix-cast-name {
+  color: var(--attendance-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-matrix-count-head,
+.attendance-matrix-count-cell {
+  position: sticky;
+  left: 168px;
+  z-index: 2;
+  width: 88px;
+  min-width: 88px;
+  max-width: 88px;
+  background: var(--attendance-sticky-bg);
+  text-align: center;
+  box-shadow: 1px 0 0 var(--attendance-grid);
+}
+
+.attendance-matrix thead .attendance-matrix-cast-head,
+.attendance-matrix thead .attendance-matrix-count-head {
+  z-index: 4;
+  background: var(--attendance-sticky-head-bg);
+}
+
+.attendance-matrix th.attendance-matrix-count-head {
+  padding: 0;
+}
+
+.attendance-matrix-count-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: 45px;
+  padding: 7px 5px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.attendance-matrix-count-button:hover {
+  background: var(--surface-hover);
+  color: var(--attendance-text);
+}
+
+.attendance-matrix-count-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -3px;
+}
+
+.attendance-matrix-count-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--attendance-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.attendance-matrix-count-button-active .attendance-matrix-count-period {
+  color: var(--attendance-accent-text);
+}
+
+.attendance-matrix-date-head {
+  width: 104px;
+  min-width: 104px;
+  max-width: 104px;
+}
+
+.attendance-matrix-cell {
+  width: 104px;
+  min-width: 104px;
+  max-width: 104px;
+  text-align: center;
+  color: var(--attendance-muted);
+  background: var(--attendance-records-bg);
+}
+
+.attendance-present-mark,
+.attendance-absent-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.attendance-present-mark {
+  color: var(--attendance-accent-text);
+}
+
+.attendance-present-mark svg,
+.attendance-absent-mark svg {
+  display: block;
+}
+
+.attendance-absent-mark {
+  color: var(--attendance-absent-icon);
+}
+
+/* ── 出席期間ダイアログ ── */
+
+.attendance-period-dialog {
+  max-width: 460px;
+}
+
+.attendance-period-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.attendance-period-form {
+  margin-top: 20px;
+}
+
+.attendance-period-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.attendance-period-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.attendance-period-field label {
+  color: var(--text-default);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.attendance-period-field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  color-scheme: dark;
+  font: inherit;
+  font-size: 13px;
+}
+
+.attendance-period-field input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(var(--theme-accent-rgb, 88, 101, 242), 0.2);
+}
+
+.attendance-period-field input[aria-invalid="true"] {
+  border-color: var(--accent-danger);
+}
+
+.attendance-period-error {
+  margin: 10px 0 0;
+  color: var(--accent-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.attendance-period-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.attendance-period-reset {
+  margin-right: auto;
+}
+
+.attendance-period-field:last-child .record-date-calendar-panel {
+  right: 0;
+  left: auto;
+}
+
+/* ── モーダル共通 ── */
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.modal-close:hover {
+  color: var(--text-default);
+  background: var(--surface-hover);
+}
+
+/* ── 記録確認モーダル（大） ── */
+
+.save-modal-panel {
+  background: #20232c;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  width: 640px;
+  max-width: 92vw;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--modal-shadow);
+  outline: none;
+}
+
+/* カレンダー表示中だけ、モーダル外へ続く日付行を切り取らない。 */
+.save-modal-panel:has(.record-date-calendar-panel) {
+  overflow: visible;
+}
+
+.save-modal-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.save-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-rows: max-content minmax(0, 1fr);
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.save-modal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-right: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.save-modal-col:nth-child(2) {
+  border-right: none;
+}
+
+.save-modal-col:last-child {
+  grid-column: 1 / -1;
+  min-height: 0;
+  border-right: none;
+  border-bottom: none;
+  padding-top: 18px;
+}
+
+.save-modal-col-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.record-date-input {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-default);
+  font-size: 14px;
+  padding: 8px 10px;
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.record-date-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.save-modal-col-center {
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.record-date-field {
+  position: relative;
+}
+
+.record-date-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  color: var(--text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.record-date-field .record-date-input {
+  padding-left: 34px;
+  padding-right: 42px;
+}
+
+.record-date-calendar-button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--surface-panel-muted);
+  color: var(--text-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    border-color 0.12s,
+    background 0.12s,
+    color 0.12s;
+}
+
+.record-date-calendar-button:hover {
+  border-color: var(--accent-primary);
+  background: var(--surface-hover);
+  color: var(--text-heading);
+}
+
+.record-date-calendar-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.record-date-calendar-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: max(320px, 100%);
+  min-width: 320px;
+  max-width: calc(100vw - 48px);
+  padding: 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-sticky-muted);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+}
+
+.record-date-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.record-date-calendar-header strong {
+  color: var(--text-heading);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.record-date-calendar-header button {
+  width: 30px;
+  height: 28px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.record-date-calendar-header button:hover {
+  border-color: var(--accent-primary);
+}
+
+.record-date-calendar-weekdays,
+.record-date-calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.record-date-calendar-weekdays {
+  margin-bottom: 6px;
+}
+
+.record-date-calendar-weekdays span {
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.record-date-calendar-week + .record-date-calendar-week {
+  margin-top: 4px;
+}
+
+.record-date-calendar-cell {
+  min-width: 0;
+}
+
+.record-date-calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.record-date-calendar-day:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--surface-hover);
+}
+
+.record-date-calendar-day:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.record-date-calendar-day-muted {
+  color: var(--text-muted);
+  opacity: 0.48;
+}
+
+.record-date-calendar-day-selected {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.record-date-calendar-day-disabled {
+  cursor: not-allowed;
+  opacity: 0.28;
+}
+
+.save-count-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.save-count-num {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--attendance-accent-text);
+  line-height: 1;
+}
+
+.save-count-unit {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.save-modal-col-casts {
+  overflow: hidden;
+}
+
+.save-cast-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.save-cast-list:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.save-cast-item {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-default);
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.modal-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.modal-footer-actions {
+  display: flex;
+  grid-column: 2;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal-footer-actions > button {
+  min-width: 104px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.modal-footer-actions > button:last-child {
+  min-width: 140px;
+}
+
+.overwrite-note {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--status-warning-text);
+  padding: 4px 10px;
+  background: var(--status-warning-bg);
+  border-radius: 4px;
+  border: 1px solid var(--status-warning-border);
+  line-height: 1.5;
+}
+
+/* ライトテーマ：bg-darkが白化するため明示的に有彩色を指定 */
+
+:global([data-theme="skyblue"]) .attendance-page {
+  --attendance-surface: #f7fbff;
+  --attendance-surface-raised: #ffffff;
+  --attendance-surface-deep: #edf8ff;
+  --attendance-records-bg: #ffffff;
+  --attendance-sticky-bg: #ffffff;
+  --attendance-sticky-head-bg: #f7f9fb;
+  --attendance-border: #bfdbfe;
+  --attendance-border-strong: #93c5fd;
+  --attendance-grid: #bfdbfe;
+  --attendance-text: #102b49;
+  --attendance-muted: #47708f;
+  /* ライトテーマでも共通の有効状態色と白文字で表示する。 */
+  --attendance-accent: var(--semantic-active-green);
+  --attendance-accent-text: var(--semantic-active-green);
+  --attendance-present: var(--semantic-active-green);
+  --attendance-present-contrast: #ffffff;
+  --attendance-empty-bg: #f8fbff;
+  --attendance-absent-icon: #858b95;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait {
+  background: #f8fbff;
+  border-color: #bfdbfe;
+  border-style: dashed;
+  color: #47708f;
+  opacity: 1;
+  box-shadow: none;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait:hover {
+  border-color: #93c5fd;
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait-selected {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  border-style: solid;
+  color: #102b49;
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait-selected:hover {
+  border-color: #93c5fd;
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait::after {
+  color: #7fa4c2;
+}
+
+:global([data-theme="skyblue"]) .setup-chip-wait-selected::after {
+  color: #47708f;
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .save-modal-panel {
+  background: #ffffff;
+}
+
+:global([data-theme="skyblue"]) .save-cast-item {
+  background: #ffffff;
+  color: #102b49;
+}
+
+:global([data-theme="skyblue"]) .attendance-period-field input {
+  color-scheme: light;
+}
+
+@media (max-width: 640px) {
+  .attendance-tabs {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .attendance-tab {
+    flex: 0 0 112px;
+  }
+
+  .setup-actions,
+  .setup-record-wrap {
+    width: 100%;
+  }
+
+  .setup-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .setup-record-wrap {
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid var(--border-default);
+  }
+
+  .setup-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-col-body {
+    height: auto;
+    max-height: 420px;
+  }
+
+  .save-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content max-content minmax(0, 1fr);
+  }
+
+  .save-cast-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-footer {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .modal-footer-actions {
+    grid-column: 1;
+  }
+
+  .attendance-period-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-period-actions {
+    flex-wrap: wrap;
+  }
+
+  .save-modal-col {
+    border-right: none;
+  }
+
+  .save-modal-col:last-child {
+    grid-column: auto;
+  }
+}

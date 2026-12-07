@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <!--
+      Google Fonts の CSS は User-Agent ごとに動的生成されるため SRI ハッシュ固定は不可。
+      crossorigin="anonymous" を明示し、認証情報なしリクエストに限定する。
+      オフラインまたは読込失敗時は styles/tokens.css で定義した OS 標準書体へフォールバックする。
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italianno&family=Noto+Sans+JP:wght@300;400;500;600&family=Kiwi+Maru:wght@400;500&family=Hachi+Maru+Pop&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <!-- ユーザー選択型メモ書体。既定は Yomogi のみを読み込み、設定変更時に href を差し替える。 -->
+    <link
+      data-mira-memo-font
+      href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="overlay-layer"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

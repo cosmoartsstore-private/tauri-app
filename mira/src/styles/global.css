@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.font-scope-all {
+  --ui-font: var(--memo-font);
+  --content-font: var(--memo-font);
+}
+
+html.font-scope-content {
+  --content-font: var(--memo-font);
+}
+
+body {
+  /* Spotlight Viewer 由来の外周ビネット (8% 弱の暗さ) を 1 層重ねて、
+     紙 + amber の中間温度感を出す。amber 過剰にならないよう控えめに。 */
+  background:
+    radial-gradient(ellipse at center, transparent 60%, var(--bg-vignette) 100%),
+    radial-gradient(ellipse at top right, var(--bg-radial-stop-a), transparent 40%),
+    radial-gradient(ellipse at bottom left, var(--bg-radial-stop-b), transparent 50%), var(--paper);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#overlay-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+}
+
+#overlay-layer > * {
+  pointer-events: auto;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+select,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  user-select: text;
+}
+
+textarea {
+  resize: none;
+  user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 3px;
+}

@@ -1,0 +1,74 @@
+.stella-record-root.light-theme {
+  color-scheme: light;
+
+  /* ── ベース背景 ──────────────────────────── */
+  --bg-gradient: linear-gradient(180deg, #fbfcfe 0%, #f3f6fb 100%);
+  --bg-card: #fff;
+  --bg-card-soft: #f7f9fd;
+
+  /* ── アクセント (base: 79 110 245) ─────────── */
+  --accent: #4f6ef5;
+  --accent-light: #7b93f8;
+  --accent-gradient: linear-gradient(135deg, #4f6ef5 0%, #6d88ff 100%);
+  --accent-soft: rgb(79 110 245 / 8%);
+
+  /* ── テキスト ───────────────────────────────────── */
+  --text-main: #1f2937;
+  --text-dim: #6b7280;
+  --text-faint: #94a3b8;
+
+  /* ── ボーダー ────────────────────────────────── */
+  --border: #e5e7eb;
+  --border-strong: rgb(79 110 245 / 28%);
+
+  /* ── シャドウ ────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 7%);
+  --shadow-md: 0 10px 30px rgb(15 23 42 / 8%);
+
+  /* ── ストレージ ────────────────────────────────── */
+  --storage-track-bg: #e2e8f0;
+  --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+
+  /* ── 機能カード ───────────────────────────── */
+  --feature-icon-border: rgb(79 110 245 / 12%);
+
+  /* ── ランチャー / DB ──────────────────────────── */
+  --launcher-card-bg: #fff;
+  --db-sidebar-bg: #fff;
+  --db-content-bg: #fff;
+  --db-content-header-bg: var(--bg-card-soft);
+  --db-table-head-bg: #fff;
+  --db-table-head-border: #eef2f7;
+  --db-table-cell-border: #f3f4f6;
+  --db-table-row-border: #eef2f7;
+  --db-table-row-hover-bg: #f8faff;
+  --db-scrollbar-thumb: rgb(148 163 184 / 45%);
+  --db-scrollbar-track: rgb(241 245 249 / 80%);
+
+  /* ── トースト ──────────────────────────────────── */
+  --toast-bg: #fff;
+  --toast-shadow: 0 8px 28px rgb(0 0 0 / 12%);
+
+  /* ── モーダル ──────────────────────────────────── */
+  --modal-overlay-bg: rgb(15 23 42 / 38%);
+  --modal-bg: #fff;
+  --modal-shadow: 0 24px 60px rgb(15 23 42 / 16%);
+  --modal-border: #e5e7eb;
+
+  /* ── アーカイブ ────────────────────────────────── */
+  --archive-file-bg: #fff;
+  --archive-file-selected-bg: rgb(79 110 245 / 6%);
+  --file-checkbox-border: rgb(79 110 245 / 30%);
+  --file-list-bg: #f7f9fd;
+  --file-scrollbar-thumb: rgb(79 110 245 / 50%);
+  --file-item-border: #e5e7eb;
+
+  /* ── ターミナル ───────────────────────────────── */
+  --terminal-bg: #0f172a;
+  --terminal-border: rgb(148 163 184 / 18%);
+  --terminal-body: #f8fafc;
+  --terminal-debug: #94a3b8;
+  --terminal-highlight-bg: rgb(79 110 245 / 20%);
+  --terminal-highlight-border: rgb(123 147 248 / 20%);
+  --terminal-scrollbar-thumb: rgb(148 163 184 / 55%);
+}

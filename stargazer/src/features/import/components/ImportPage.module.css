@@ -1,0 +1,592 @@
+/* ========================================
+   ImportPage の工程順レイアウト
+   ======================================== */
+
+.import-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  --import-mapping-row-height: 57px;
+  --import-cast-mapping-slot-height: 171px;
+}
+
+.import-hidden-input {
+  display: none;
+}
+
+/* section の見出し */
+
+.import-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-default);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.import-disclosure-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.import-disclosure-toggle:hover {
+  color: var(--accent-primary);
+  background: transparent;
+}
+
+.import-disclosure-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.import-disclosure-chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+  transform: rotate(-90deg);
+}
+
+.import-disclosure-chevron--open {
+  transform: rotate(0deg);
+}
+
+/* ファイル選択 */
+
+.import-file-section {
+  padding: 16px 18px;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+}
+
+.import-file-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.import-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: none;
+  background: var(--button-primary-bg);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.import-file-btn:hover {
+  background: var(--button-primary-hover-bg);
+}
+
+.import-file-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 6px 12px;
+  background: var(--surface-panel);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.import-file-name--active {
+  color: var(--text-heading);
+  font-style: normal;
+  font-weight: 500;
+  border-color: var(--border-default);
+}
+
+.import-error {
+  color: var(--accent-danger);
+  font-size: 12px;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* 希望キャスト形式の切替で行数が変わっても、下のプレビュー位置を固定する。 */
+
+.import-cast-mapping-slot {
+  height: var(--import-cast-mapping-slot-height);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.import-cast-mapping-slot .import-mapping-row {
+  min-height: var(--import-mapping-row-height);
+}
+
+.import-cast-mapping-slot .import-mapping-row:first-child {
+  padding-top: 10px;
+}
+
+.import-cast-mapping-slot .import-mapping-row:last-child {
+  padding-bottom: 10px;
+  border-bottom: none;
+}
+
+.import-cast-format-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0 0;
+}
+
+.import-cast-format-label {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.import-cast-segmented {
+  display: inline-flex;
+  min-width: 0;
+  padding: 2px;
+  border: 1px solid var(--border-default);
+  border-radius: 7px;
+  background: var(--surface-panel);
+}
+
+.import-cast-segment {
+  min-height: 26px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    box-shadow 0.12s;
+}
+
+.import-cast-segment:hover {
+  color: var(--text-default);
+}
+
+.import-cast-segment--selected {
+  background: var(--surface-panel-muted);
+  color: var(--accent-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+/* 列の対応付け */
+
+.import-mapping-section {
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.import-mapping-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.import-mapping-table[hidden],
+.import-preview-table-container[hidden] {
+  display: none;
+}
+
+.import-mapping-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.import-mapping-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.import-mapping-row:first-child {
+  padding-top: 0;
+}
+
+.import-mapping-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+
+.import-required {
+  color: var(--accent-danger);
+  font-weight: 700;
+}
+
+.import-mapping-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.import-mapping-error {
+  font-size: 11px;
+  color: var(--accent-danger);
+}
+
+/* 取り込み内容の確認 */
+
+.import-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  border: 1px dashed var(--border-default);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.import-preview-section {
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.import-preview-count {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  background: var(--surface-panel);
+  border-radius: 4px;
+}
+
+.import-preview-header {
+  align-items: center;
+}
+
+.import-preview-header-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.import-raw-columns-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 5px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.import-preview-table {
+  font-size: 12px;
+  width: max-content;
+  min-width: 100%;
+  table-layout: auto;
+}
+
+.import-preview-table-container {
+  max-height: 220px;
+}
+
+.import-preview-table th {
+  font-size: 11px;
+  padding: 8px 10px;
+}
+
+.import-preview-table td {
+  padding: 6px 10px;
+  min-width: 140px;
+  white-space: nowrap;
+}
+
+.import-preview-name-cell {
+  min-width: 160px;
+}
+
+.import-preview-id-cell {
+  min-width: 150px;
+}
+
+.import-preview-flat-cast-cell {
+  min-width: 420px;
+}
+
+.import-preview-cast-grid {
+  display: grid;
+  column-gap: 12px;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.import-preview-cast-grid-item {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.import-preview-cast-grid-item-empty {
+  visibility: hidden;
+}
+
+.import-preview-id-cell--warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.import-issue-panel {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--status-warning-border);
+  border-radius: 8px;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.import-cell-empty {
+  opacity: 0.35;
+}
+
+.import-cell-warn {
+  color: var(--status-warning-text);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.import-raw-modal {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(1120px, calc(100vw - 48px));
+  max-width: 1120px;
+  height: min(760px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+.import-raw-modal-header {
+  flex: 0 0 auto;
+}
+
+.import-raw-modal-meta {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.import-raw-modal-meta span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-panel-muted);
+}
+
+.import-raw-table-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-panel);
+}
+
+.import-raw-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+}
+
+.import-raw-table th,
+.import-raw-table td {
+  max-width: 220px;
+  min-width: 120px;
+  padding: 7px 10px;
+  border-right: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.import-raw-table th {
+  color: var(--text-heading);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  background: var(--surface-sticky-muted);
+}
+
+.import-raw-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.import-raw-table tr:last-child th,
+.import-raw-table tr:last-child td {
+  border-bottom: none;
+}
+
+.import-raw-table td.import-raw-cell--warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.import-raw-table th:last-child,
+.import-raw-table td:last-child {
+  border-right: none;
+}
+
+.import-raw-row-index {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 52px;
+  /* biome-ignore lint/complexity/noImportantStyles: .import-raw-table th/td の幅指定（詳細度0,1,1）より優先して行番号列を固定幅52pxに保つため必要。 */
+  min-width: 52px !important;
+  /* biome-ignore lint/complexity/noImportantStyles: .import-raw-table th/td の最大幅指定（詳細度0,1,1）より優先して行番号列を固定幅52pxに保つため必要。 */
+  max-width: 52px !important;
+  /* biome-ignore lint/complexity/noImportantStyles: .import-raw-table th/td の文字色指定（詳細度0,1,1）より優先して行番号列を控えめな文字色に保つため必要。 */
+  color: var(--text-muted) !important;
+  /* biome-ignore lint/complexity/noImportantStyles: .import-raw-table th の左寄せ指定（詳細度0,1,1）より優先して行番号列を右寄せに保つため必要。 */
+  text-align: right !important;
+  /* biome-ignore lint/complexity/noImportantStyles: .import-raw-table th/td の背景指定（詳細度0,1,1）より優先して固定行番号列の背景を保つため必要。 */
+  background: var(--surface-sticky-muted) !important;
+}
+
+.import-raw-table thead .import-raw-row-index {
+  z-index: 3;
+}
+
+/* 入力検証と確定操作 */
+
+.import-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default);
+}
+
+.import-validation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.import-validation-ok {
+  color: var(--text-success);
+  font-weight: 600;
+}
+
+.import-submit-btn {
+  flex-shrink: 0;
+  padding: 10px 24px;
+}
+
+.import-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 画面幅への対応 */
+
+@media (max-width: 640px) {
+  .import-flow {
+    --import-mapping-row-height: 78px;
+    --import-cast-mapping-slot-height: 234px;
+  }
+
+  .import-mapping-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .import-preview-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .import-raw-columns-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .import-cast-format-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .import-cast-segmented {
+    width: 100%;
+  }
+
+  .import-cast-segment {
+    flex: 1;
+  }
+
+  .import-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .import-submit-btn {
+    width: 100%;
+  }
+
+  .import-footer-actions {
+    width: 100%;
+    flex-direction: column-reverse;
+  }
+}

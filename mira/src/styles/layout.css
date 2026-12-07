@@ -1,0 +1,569 @@
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-overlay);
+  background: rgb(244 237 224 / 92%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--paper-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+}
+
+.navbar-logo {
+  font-family: var(--logo-font);
+  font-size: 34px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.navbar-logo::before {
+  content: "\2726";
+  color: var(--dusk-orange);
+  margin-right: 8px;
+  font-size: 12px;
+  vertical-align: 6px;
+  font-family: var(--heading-font);
+}
+
+.navbar-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.navbar-tab {
+  padding: 7px 14px;
+  font-size: 12.5px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+@media (hover: hover) {
+  .navbar-tab:hover {
+    border-color: var(--dusk-orange);
+    color: var(--dusk-red);
+  }
+}
+
+.navbar-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ===== Page Container ===== */
+.page-container {
+  position: absolute;
+  inset: 0;
+  padding: 72px 32px 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Page Head ===== */
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 1px;
+  background: var(--dusk-orange);
+}
+
+.page-head h1 {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.page-head .sub {
+  /* Spotlight: sub テキストを Cormorant italic + 緩めの letter-spacing で美術館キャプション調に。 */
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.18em;
+}
+
+/* ===== Transition Cover ===== */
+.transition-cover {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: linear-gradient(135deg, var(--dusk-orange), var(--dusk-red));
+  transform: translateX(100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.transition-content {
+  text-align: center;
+  opacity: 0%;
+  will-change: opacity, transform;
+}
+
+.transition-logo {
+  font-family: var(--logo-font);
+  font-size: 96px;
+  color: white;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 30%);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.transition-divider {
+  width: 80px;
+  height: 1px;
+  background: rgb(244 237 224 / 50%);
+  margin: 0 auto 16px;
+}
+
+.transition-label {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 16px;
+  color: rgb(255 255 255 / 85%);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 200px;
+  padding: 48px;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  color: var(--dusk-gold);
+  margin-bottom: 16px;
+}
+
+.empty-state-message {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+}
+
+.empty-state-hint {
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ===== Settings ===== */
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-family: var(--settings-font);
+}
+
+.setting-section {
+  background: var(--card);
+  border: 1px solid var(--paper-deep);
+  margin-bottom: 16px;
+  padding: 22px 26px;
+}
+
+.setting-section h2,
+.setting-section h3 {
+  font-family: var(--content-font);
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: var(--ink);
+  border-bottom: 1px dotted var(--rule);
+  padding-bottom: 8px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dotted rgb(201 184 150 / 50%);
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+.setting-row .label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+@keyframes select-fade-in {
+  from {
+    opacity: 0%;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 100%;
+    transform: translateY(0);
+  }
+}
+
+.setting-row select {
+  font-family: var(--content-font);
+  font-size: 13px;
+  padding: 7px 28px 7px 12px;
+  border: none;
+  border-bottom: 2px solid rgb(140 170 210 / 40%);
+  border-radius: 0;
+  background-color: #faf4e6;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+  background-image:
+    linear-gradient(to right, rgb(220 80 80 / 30%) 0, rgb(220 80 80 / 30%) 2px, transparent 2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a3d2e'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #fefcf6 0%, #faf4e6 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position:
+    left center,
+    right 10px center,
+    center;
+  background-size:
+    2px 100%,
+    10px 6px,
+    100% 100%;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: select-fade-in 0.4s ease both;
+}
+
+@media (hover: hover) {
+  .setting-row select:hover {
+    border-bottom-color: rgb(220 80 80 / 50%);
+
+    /* Spotlight: hover の影に薄い amber underline を重ねて温度感を加える。 */
+    box-shadow:
+      0 2px 6px rgb(74 61 46 / 10%),
+      0 3px 0 -1px var(--accent-amber, var(--dusk-gold));
+  }
+}
+
+.setting-row select:focus {
+  /* a11y (WCAG 2.4.7/2.4.11): フォーカス可視性を強化。3px + offset 4px で確実に視認可能にする。 */
+  outline: 3px solid var(--dusk-orange);
+  outline-offset: 4px;
+  border-bottom-color: var(--dusk-orange);
+  box-shadow: 0 2px 8px rgb(200 99 58 / 15%);
+}
+
+.toggle-row {
+  display: flex;
+  gap: 6px;
+}
+
+.toggle-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-soft);
+  transition: all 0.2s;
+}
+
+.toggle-btn.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.toggle-btn:disabled {
+  opacity: 45%;
+  cursor: not-allowed;
+}
+
+.empty-state-retry {
+  margin-top: 14px;
+  padding: 6px 18px;
+  font-size: 13px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.empty-state-retry:disabled {
+  opacity: 50%;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .empty-state-retry:hover:not(:disabled) {
+    border-color: var(--dusk-orange);
+  }
+}
+
+/* ===== Creator Profile ===== */
+
+.creator-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.creator-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.creator-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--paper-deep);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  flex-shrink: 0;
+}
+
+.creator-name {
+  font-family: var(--content-font);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.creator-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.creator-link-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 5px 0;
+  border-bottom: 1px dotted rgb(201 184 150 / 40%);
+}
+
+.creator-link-row:last-child {
+  border-bottom: none;
+}
+
+.link-label {
+  font-family: var(--content-font);
+  color: var(--ink);
+}
+
+.link-url {
+  font-family: var(--content-font);
+  color: var(--ink-faint);
+  user-select: text;
+}
+
+/* ===== Confirm Dialog ===== */
+
+/* confirmDialog の OK ボタンを primary (var(--ink) 背景 / var(--paper) 文字) で統一する。
+   トークンに --cream が無いため、既存の cream 系トークン --paper をそのまま使う。
+   `.toggle-btn.on.confirm-ok` 二重指定で他の .toggle-btn.on より優先度を確保する。 */
+.toggle-btn.on.confirm-ok {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* ===== Reminder Toast ===== */
+.reminder-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--paper-deep);
+
+  /* Spotlight: 既存の dusk drop に warm halo を加えてランプの温度感を出す。 */
+  box-shadow:
+    0 8px 32px rgb(74 61 46 / 20%),
+    0 2px 8px rgb(0 0 0 / 10%),
+    var(--glow-warm-soft, 0 0 32px rgb(212 154 74 / 12%));
+  max-width: 380px;
+  opacity: 0%;
+  transform: translateX(20px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.reminder-toast.visible {
+  opacity: 100%;
+  transform: translateX(0);
+}
+
+.reminder-toast-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.reminder-toast-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.reminder-toast-title {
+  display: block;
+  font-family: var(--content-font);
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reminder-toast-sub {
+  display: block;
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+}
+
+.reminder-toast-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: var(--ink-mute);
+  cursor: pointer;
+
+  /* 閉じボタンのサイズを lightbox-close と統一 (32x32 タップターゲット)。
+     padding: 8px / min-width / min-height で WCAG 推奨の最小タッチ領域を確保する。 */
+  padding: 8px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+@media (hover: hover) {
+  .reminder-toast-close:hover {
+    color: var(--ink);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (width <= 768px) {
+  .page-container {
+    padding: 64px 16px 24px;
+  }
+
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .navbar-tab {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+
+  .home-layout {
+    flex-direction: column;
+  }
+
+  .home-page.focus-mode .lane-wrap {
+    flex: 1;
+  }
+
+  .home-page.focus-mode .memo-paper {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+@media (width <= 480px) {
+  .page-container {
+    padding: 48px 8px 16px;
+  }
+
+  .navbar {
+    padding: 8px 10px;
+  }
+
+  .navbar-logo {
+    font-size: 26px;
+  }
+
+  .navbar-tab {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .page-head h1 {
+    font-size: 24px;
+  }
+}

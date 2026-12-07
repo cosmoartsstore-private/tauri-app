@@ -1,0 +1,73 @@
+/* ダークテーマの共通スタイルと共有コンポーネント */
+
+/* ========================================
+   ダークテーマトークン
+   ======================================== */
+
+:root {
+  /* 意味を持つ状態色の基準値。テーマのカスタマイズ変数とは分離する。 */
+  --semantic-active-green: #03b800;
+  --semantic-success-solid: var(--semantic-active-green);
+  --semantic-warning-solid: #ffd43b;
+  --semantic-warning-on-solid: #1a1503;
+  --semantic-danger-solid: #ed4245;
+
+  /* アプリ共通の面・文字・状態色 */
+  --surface-panel: rgba(0, 0, 0, 0.25);
+  --surface-page: transparent;
+  --surface-panel-muted: rgba(255, 255, 255, 0.05);
+  --surface-panel-elevated: rgba(255, 255, 255, 0.08);
+  --surface-sticky: #171620;
+  --surface-sticky-muted: #20202a;
+  --surface-sticky-subtle: #13121b;
+  --surface-sticky-hover: #26252f;
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-selected: rgba(255, 255, 255, 0.08);
+  --surface-tab-hover: var(--surface-hover);
+  --surface-subtle: rgba(0, 0, 0, 0.15);
+  --text-default: #dbdee1;
+  --text-muted: rgba(255, 255, 255, 0.46);
+  --text-link: #00a8fc;
+  --text-external-link: #4eb2ff;
+  --text-external-link-on-warning: #004f9e;
+  --text-heading: #f2f3f5;
+  --text-success: var(--semantic-active-green);
+  --text-warning: #facc15;
+  --text-danger: var(--semantic-danger-solid);
+
+  /* 状態色はテーマの色相設定から生成せず、意味ごとの固定色を使う。 */
+  --accent-primary: #5865f2;
+  --accent-success: var(--semantic-success-solid);
+  --accent-warning: var(--semantic-warning-solid);
+  --accent-danger: var(--semantic-danger-solid);
+  --color-switch: #2d8fd3;
+
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-input: rgba(255, 255, 255, 0.18);
+  --border-divider: rgba(255, 255, 255, 0.1);
+  --border-tab: var(--border-default);
+
+  --button-primary-bg: #5865f2;
+  --button-primary-hover-bg: #4752c4;
+  --button-secondary-bg: rgba(255, 255, 255, 0.1);
+  --button-secondary-hover-bg: rgba(255, 255, 255, 0.15);
+  --button-success-bg: var(--semantic-success-solid);
+  --button-success-hover-bg: var(--semantic-active-green);
+  --button-danger-bg: var(--semantic-danger-solid);
+  --status-success-bg: var(--semantic-success-solid);
+  --status-success-text: #ffffff;
+  --status-success-border: var(--semantic-active-green);
+  --status-info-bg: #122d42;
+  --status-info-text: #4eb2ff;
+  --status-info-solid: #0f77bd;
+  --status-warning-bg: var(--semantic-warning-solid);
+  --status-warning-hover-bg: #f4c62a;
+  --status-warning-text: var(--semantic-warning-on-solid);
+  --status-warning-border: #d1a000;
+
+  /* モーダル・ポップアップ（UI統一） */
+  --modal-backdrop: rgba(0, 0, 0, 0.65);
+  --modal-surface: var(--surface-panel);
+  --modal-border: var(--border-default);
+  --modal-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}

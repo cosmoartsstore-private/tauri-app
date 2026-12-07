@@ -1,0 +1,156 @@
+/* ========================================
+   投稿テンプレートページ
+   ======================================== */
+
+.tweet-layout {
+  --tweet-content-box-height: 230px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .tweet-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tweet-layout__editor,
+.tweet-layout__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tweet-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tweet-reset-button {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.tweet-template-textarea {
+  width: 100%;
+  height: var(--tweet-content-box-height);
+  min-height: var(--tweet-content-box-height);
+  max-height: var(--tweet-content-box-height);
+  padding: 10px 12px;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  color: var(--text-default);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  overflow-y: auto;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.tweet-template-textarea:focus {
+  border-color: var(--accent-primary);
+}
+
+.tweet-placeholder-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tweet-placeholder-heading {
+  margin-bottom: 4px;
+}
+
+.tweet-no-attending-casts {
+  margin-top: 8px;
+}
+
+.tweet-placeholder-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+
+.tweet-placeholder-chip:hover {
+  opacity: 0.8;
+}
+
+.tweet-preview-box {
+  box-sizing: border-box;
+  height: var(--tweet-content-box-height);
+  min-height: var(--tweet-content-box-height);
+  max-height: var(--tweet-content-box-height);
+  padding: 12px 14px;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-default);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+.tweet-char-count {
+  font-size: 12px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.tweet-char-count-over-limit {
+  color: var(--accent-danger);
+}
+
+.tweet-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tweet-copy-button {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--accent-primary);
+  border-radius: 6px;
+  background: var(--accent-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    transform 0.1s,
+    opacity 0.12s;
+}
+
+.tweet-copy-button:hover {
+  opacity: 0.88;
+}
+
+.tweet-copy-button:active {
+  transform: scale(0.98);
+}
+
+.tweet-copy-button-copied {
+  border-color: var(--semantic-active-green);
+  background: var(--semantic-active-green);
+}

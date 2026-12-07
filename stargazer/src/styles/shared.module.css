@@ -1,0 +1,819 @@
+/* =====================================================
+   共有CSSモジュール：複数機能で使うUI部品
+   import shared from '@/styles/shared.module.css' で読み込む。
+   ===================================================== */
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn-primary {
+  background-color: var(--button-primary-bg);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--button-primary-hover-bg);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-success {
+  background-color: var(--button-success-bg);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--button-success-hover-bg);
+}
+
+.btn-success:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--button-secondary-bg);
+  color: var(--text-default);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--button-secondary-hover-bg);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background-color: var(--button-danger-bg);
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    opacity 0.15s;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #c23636;
+}
+
+.btn-danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* チェックテーマでは、模様が透けるdisabled面を避け、色と文字で非活性を示す。 */
+:global([data-theme="skyblue"]) .btn-primary:disabled,
+:global([data-theme="skyblue"]) .btn-success:disabled,
+:global([data-theme="skyblue"]) .btn-secondary:disabled,
+:global([data-theme="skyblue"]) .btn-danger:disabled,
+:global([data-theme="skyblue"]) .btn-export-primary:disabled,
+:global([data-theme="skyblue"]) .btn-export-secondary:disabled {
+  background-color: hsl(var(--theme-check-hue, 204) 30% 86%);
+  color: hsl(var(--theme-check-hue, 204) 30% 40%);
+  opacity: 1;
+}
+
+/* ライトテーマの副操作を白地の枠付きボタンへ統一する。 */
+:global([data-theme="skyblue"]) .btn-secondary {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+}
+
+:global([data-theme="skyblue"]) .btn-secondary:hover:not(:disabled) {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+:global([data-theme="skyblue"]) .btn-secondary:disabled {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  color: var(--text-muted);
+}
+
+.btn-export-secondary {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: var(--surface-panel-muted);
+  color: var(--text-default);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.btn-export-secondary:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--text-muted);
+}
+
+.btn-export-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-export-primary {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--button-success-bg);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    opacity 0.15s;
+}
+
+.btn-export-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-export-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-fixed-h {
+  height: 40px;
+  padding: 0 24px;
+}
+
+/* ページの基本配置。 */
+
+.page-wrapper {
+  padding: 24px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: pageFadeIn 0.35s ease-out both;
+}
+
+.page-wrapper--inner {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  animation: pageFadeIn 0.35s ease-out both;
+}
+
+.page-wrapper--flex {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header-tight {
+  margin-bottom: 16px;
+}
+
+.page-header-title {
+  color: var(--text-heading);
+  font-weight: 700;
+  margin: 0;
+}
+
+.page-header-title--lg {
+  font-size: 24px;
+}
+
+.page-header-title--md {
+  font-size: 20px;
+}
+
+.page-header-title--sm {
+  font-size: 18px;
+}
+
+.page-header-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.page-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-header-row--flex-start {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding: 20px 16px;
+  }
+
+  .page-card-narrow {
+    padding: 20px 24px;
+    margin: 20px auto;
+  }
+}
+
+/* ページ切替のタブ。 */
+
+.page-tabs {
+  display: flex;
+  gap: 0;
+  align-items: flex-end;
+  min-height: 44px;
+  border-bottom: 2px solid var(--border-tab, var(--border-default));
+  margin-bottom: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.55) rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 768px) {
+  .page-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .page-tabs::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .page-tabs::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+  }
+
+  .page-tabs::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--theme-accent-rgb, 88, 101, 242), 0.85),
+      rgba(var(--theme-accent-rgb, 88, 101, 242), 0.45)
+    );
+    border-radius: 999px;
+    border: 2px solid rgba(0, 0, 0, 0);
+    background-clip: padding-box;
+  }
+}
+
+.page-tab {
+  min-width: 128px;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  border-radius: 4px 4px 0 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.page-tab:hover:not(:disabled) {
+  color: var(--text-default);
+  background: var(--surface-tab-hover, var(--surface-hover));
+}
+
+/* チェックテーマのタブは面を塗らず、文字色と下線だけで状態を示す。 */
+:global([data-theme="skyblue"]) .page-tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--text-heading);
+}
+
+.page-tab--active {
+  color: var(--accent-primary, var(--accent-primary));
+  border-bottom-color: var(--accent-primary, var(--accent-primary));
+  font-weight: 600;
+}
+
+.page-tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-tab-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-label {
+  color: var(--text-default);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-input {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-input, var(--border-default));
+  color: var(--text-default);
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(var(--theme-accent-rgb, 88, 101, 242), 0.2);
+}
+
+@media (max-width: 768px) {
+  .form-group {
+    margin-bottom: 20px;
+  }
+}
+
+/* ========================================
+   Table / scrollbar
+   ======================================== */
+
+.table-container {
+  background-color: var(--surface-panel);
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.55) rgba(255, 255, 255, 0.06);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--theme-accent-rgb, 88, 101, 242), 0.85),
+    rgba(var(--theme-accent-rgb, 88, 101, 242), 0.45)
+  );
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--theme-accent-rgb, 88, 101, 242), 1),
+    rgba(var(--theme-accent-rgb, 88, 101, 242), 0.62)
+  );
+  background-clip: padding-box;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header-cell {
+  padding: 12px 16px;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  background-color: var(--surface-panel-muted);
+}
+
+.table-cell {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--text-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.page-card-narrow {
+  background-color: var(--surface-panel);
+  border-radius: 8px;
+  padding: 24px 32px;
+  max-width: 600px;
+  margin: 24px auto;
+  border: 1px solid var(--border-default);
+  text-align: left;
+}
+
+/* 状態を表示するカード。 */
+
+.status-card {
+  background-color: var(--surface-panel-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-card__label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.status-card__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-default);
+  line-height: 1;
+}
+
+.status-card__value-accent {
+  color: var(--text-success);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+.shake {
+  animation: shake 0.38s ease;
+}
+
+/* エラーと入力検証のメッセージ。 */
+
+.import-error-msg {
+  color: var(--accent-danger);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* セクション単位の表示領域。 */
+
+.section-block {
+  background-color: var(--surface-page);
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.section-subtitle-inline {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.warning-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--status-warning-border);
+  border-radius: 8px;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.warning-notice strong {
+  color: var(--status-warning-text);
+}
+
+/* 用途別のボタン表示。 */
+
+.btn-primary--full {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* インポート領域の見出し。 */
+
+.import-section-label,
+.management-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Radix Dialog によるモーダル表示。 */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--modal-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: modalFadeIn 0.2s ease-out;
+  padding: 16px;
+}
+
+.modal-content {
+  background-color: var(--modal-surface);
+  border-radius: 12px;
+  border: 1px solid var(--modal-border);
+  padding: 28px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--modal-shadow);
+  animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+.modal-title {
+  color: var(--text-heading);
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* チェックテーマ: CSS Modules の共通Radixモーダルにも直接適用する */
+:global([data-theme="skyblue"]) .modal-overlay {
+  background-color: hsl(var(--theme-check-hue, 204) 68% 30% / 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+:global([data-theme="skyblue"]) .modal-content {
+  background-color: #ffffff;
+  border-color: hsl(var(--theme-check-hue, 204) 82% 68% / 0.32);
+  color: var(--theme-check-deep-text, #183a5f);
+  box-shadow:
+    0 20px 60px hsl(var(--theme-check-hue, 204) 68% 30% / 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+
+:global([data-theme="skyblue"]) .modal-title {
+  color: hsl(var(--theme-check-hue, 204) 64% 18%);
+}
+
+/* ========================================
+   一覧・詳細レイアウト（キャスト・イベント・NG管理で共用）
+   ======================================== */
+
+.management-detail-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.management-list-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  overflow: hidden;
+  height: var(--panel-height, calc(100vh - 240px));
+  min-height: var(--panel-min-height, 400px);
+  max-height: 780px;
+}
+
+.management-list-panel__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-default);
+  background: var(--surface-panel);
+}
+
+.management-list-panel__search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.management-list-panel__search-input {
+  border: none;
+  background: transparent;
+  color: var(--text-default);
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+
+.management-list-panel__items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.management-list-panel__empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.management-list-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-default);
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.management-list-item:hover {
+  background: var(--surface-hover);
+}
+
+.management-list-item--selected {
+  background: var(--surface-selected);
+  color: var(--text-heading);
+}
+
+.management-list-item__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.management-list-item__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.management-list-panel__add {
+  border-top: 1px solid var(--border-default);
+  padding: 8px 10px;
+  background: var(--surface-panel);
+}
+
+.management-list-panel__add-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.management-list-panel__add-input {
+  flex: 1;
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-input, var(--border-default));
+  border-radius: 6px;
+  color: var(--text-default);
+  font-size: 12px;
+  padding: 6px 8px;
+  outline: none;
+  transition: border-color 0.15s;
+  min-width: 0;
+}
+
+.management-list-panel__add-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.management-list-panel__add-btn {
+  --button-primary-bg: var(--semantic-active-green);
+  --button-primary-hover-bg: var(--semantic-active-green);
+  --button-success-bg: var(--semantic-active-green);
+  --button-success-hover-bg: var(--semantic-active-green);
+  padding: 6px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.management-list-panel__add-btn:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.management-detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: var(--panel-height, calc(100vh - 240px));
+  min-height: var(--panel-min-height, 400px);
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  gap: 10px;
+}
+
+.management-detail-empty__icon {
+  opacity: 0.35;
+}
+
+.management-detail-panel {
+  background: var(--surface-panel-muted);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  padding: 24px;
+  overflow-y: auto;
+  height: var(--panel-height, calc(100vh - 240px));
+  min-height: var(--panel-min-height, 400px);
+  max-height: 780px;
+}
+
+.management-detail-divider {
+  height: 1px;
+  background: var(--border-divider);
+  margin: 14px 0;
+}
+
+@media (max-width: 800px) {
+  .management-detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .management-list-panel,
+  .management-detail-panel,
+  .management-detail-empty {
+    height: auto;
+    max-height: 500px;
+    min-height: unset;
+  }
+}

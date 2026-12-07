@@ -1,0 +1,72 @@
+.execution-panel {
+  display: grid;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-panel);
+}
+
+.condition-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.condition-lead {
+  margin: 4px 0 0;
+}
+
+.condition-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(66px, auto);
+  gap: 10px;
+}
+
+.condition-summary-item {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--surface-panel-muted);
+}
+
+.condition-summary-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.condition-summary-value {
+  min-width: 0;
+  color: var(--text-heading);
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.condition-summary-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .condition-header {
+    flex-direction: column;
+  }
+
+  .condition-header button {
+    width: 100%;
+  }
+
+  .condition-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,386 @@
+/* =====================================================
+   AppContainer CSS Module: アプリ外枠、サイドバー、メイン領域
+   ===================================================== */
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  color: #dbdee1;
+  background: #0d0b1e;
+  overflow: hidden;
+}
+
+/* アプリロゴ背景（dark のみ）。タブを除いたメイン幅の中央に配置 */
+.app-container[data-theme="dark"] .main-content {
+  position: relative;
+}
+
+.app-container[data-theme="dark"] .main-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("../../assets/logos/logo-dark.png") center center / 85vmin no-repeat;
+  opacity: 0.07;
+}
+
+.app-container[data-theme="dark"] .main-content-scroll {
+  position: relative;
+  z-index: 1;
+}
+
+/* app-container の子要素を前面に配置 */
+.app-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* テーマ別背景。文字の見やすさを優先（ダーク系は明るい文字でコントラスト確保） */
+/* ダーク：角のグラデーションで奥行き */
+.app-container[data-theme="dark"] {
+  background: var(
+    --theme-dark-background,
+    radial-gradient(circle at 0% 0%, rgba(26, 10, 26, 1) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(5, 18, 27, 1) 0%, transparent 50%),
+    #0d0b1e
+  );
+  --color-switch: var(--theme-dark-accent, #5865f2);
+  --accent-primary: var(--theme-dark-accent, #5865f2);
+  --text-link: var(--theme-dark-link, #00a8fc);
+  --surface-hover: var(--theme-dark-hover, rgba(255, 255, 255, 0.08));
+  --surface-selected: var(--theme-dark-selected, rgba(255, 255, 255, 0.08));
+  --border-tab: var(--theme-dark-border, var(--border-default));
+  --button-primary-bg: var(--theme-dark-accent, #5865f2);
+  --button-primary-hover-bg: var(--theme-dark-accent-hover, #4752c4);
+}
+
+/* チェック：アイスリボンチェック。背景はプレビュー採用値に合わせる */
+.app-container[data-theme="skyblue"] {
+  background-color: hsl(var(--theme-check-hue, 204) 100% 99%);
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.95) 0px 2px, transparent 2.5px),
+    radial-gradient(
+      circle at 78% 64%,
+      hsl(var(--theme-check-hue, 204) 86% 86% / 0.55) 0px 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 42% 82%,
+      hsl(calc(var(--theme-check-hue, 204) + 42) 70% 88% / 0.36) 0px 2px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      60deg,
+      hsl(var(--theme-check-hue, 204) 82% 68% / 0.5) 0px 1px,
+      hsl(var(--theme-check-hue, 204) 100% 99% / 0.88) 1px 19px,
+      hsl(var(--theme-check-hue, 204) 86% 86% / 0.34) 19px 59px,
+      hsl(var(--theme-check-hue, 204) 100% 99% / 0.88) 59px 82px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      hsl(var(--theme-check-hue, 204) 84% 74% / 0.52) 0px 1px,
+      hsl(var(--theme-check-hue, 204) 100% 99% / 0.88) 1px 19px,
+      hsl(var(--theme-check-hue, 204) 84% 88% / 0.32) 19px 59px,
+      hsl(var(--theme-check-hue, 204) 100% 99% / 0.88) 59px 82px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95),
+      hsl(var(--theme-check-hue, 204) 100% 97% / 0.88) 42%,
+      hsl(calc(var(--theme-check-hue, 204) + 42) 78% 97% / 0.62)
+    );
+  color: var(--theme-check-deep-text, #183a5f);
+  --color-switch: #2d8fd3;
+  --accent-primary: var(--theme-check-accent, #2d8fd3);
+  /* 危険・警告・成功は、ユーザーが変更できるテーマ色相へ追従させない。 */
+  --accent-success: var(--semantic-success-solid);
+  /* 大きな閲覧・作業面は白を基準とし、選択・hoverだけにテーマ色を使う。 */
+  --surface-panel: #ffffff;
+  --surface-page: #ffffff;
+  --surface-panel-muted: #ffffff;
+  --surface-panel-elevated: #ffffff;
+  --surface-sticky: #ffffff;
+  --surface-sticky-muted: #f7f9fb;
+  --surface-sticky-subtle: #ffffff;
+  --surface-sticky-hover: #e6f3fb;
+  --surface-hover: hsl(var(--theme-check-hue, 204) 75% 94%);
+  --surface-selected: hsl(var(--theme-check-hue, 204) 72% 89%);
+  --surface-tab-hover: var(--surface-hover);
+  --surface-subtle: hsl(var(--theme-check-hue, 204) 88% 96%);
+  --text-default: var(--theme-check-deep-text, #183a5f);
+  --text-muted: var(--theme-check-muted-text, rgba(24, 58, 95, 0.7));
+  --text-link: var(--theme-check-link, #1b78be);
+  --text-external-link: #0067c5;
+  --text-heading: hsl(var(--theme-check-hue, 204) 64% 18%);
+  --text-success: var(--semantic-active-green);
+  --text-warning: #6b5200;
+  --accent-warning: var(--semantic-warning-solid);
+  --border-default: hsl(var(--theme-check-hue, 204) 82% 68% / 0.32);
+  --border-input: hsl(var(--theme-check-hue, 204) 72% 46% / 0.42);
+  --border-divider: hsl(var(--theme-check-hue, 204) 82% 68% / 0.22);
+  --border-tab: var(--border-default);
+  --button-primary-bg: var(--theme-check-accent, #2d8fd3);
+  --button-primary-hover-bg: var(--theme-check-accent-hover, #247cc0);
+  --button-secondary-bg: #ffffff;
+  --button-secondary-hover-bg: #ffffff;
+  --button-success-bg: var(--semantic-success-solid);
+  --button-success-hover-bg: var(--semantic-active-green);
+  --status-success-bg: var(--semantic-success-solid);
+  --status-success-text: #ffffff;
+  --status-success-border: var(--semantic-active-green);
+  --status-info-bg: #e7f3ff;
+  --status-info-text: #0067c5;
+  --status-info-solid: #0067c5;
+  --status-warning-bg: var(--semantic-warning-solid);
+  --status-warning-hover-bg: #f4c62a;
+  --status-warning-text: var(--semantic-warning-on-solid);
+  --status-warning-border: #d1a000;
+}
+
+.app-container[data-theme="skyblue"] tbody tr:nth-child(even) {
+  background-color: transparent;
+}
+
+/* スマホ: 通知欄直下に表示（上部の余白なし） */
+.mobile-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+  background: rgba(13, 11, 30, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-toggle {
+  background: var(--accent-primary);
+  border: none;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ヘッダーロゴ（HeaderLogo コンポーネントは独自モジュールを持つため [data-header-logo] で対象化） */
+.sidebar [data-header-logo] {
+  padding: 4px 8px 12px;
+  margin-bottom: 4px;
+  margin-top: -6px;
+  justify-content: center;
+}
+
+.sidebar {
+  width: 240px;
+  background: rgba(30, 31, 34, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    width 0.25s ease,
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2000;
+}
+
+.sidebar-title {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px 0 12px;
+  margin-bottom: 4px;
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 4px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-theme-slider {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #949ba4;
+  padding: 12px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.sidebar-button.active {
+  background: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.18);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sidebar-button:disabled,
+.sidebar-button--disabled {
+  color: rgba(148, 155, 164, 0.46);
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.sidebar-button:disabled:hover,
+.sidebar-button--disabled:hover {
+  background: transparent;
+}
+
+.sidebar-button-label {
+  flex: 1;
+  text-align: left;
+}
+
+.sidebar-block {
+  margin-top: 16px;
+  padding: 8px;
+}
+
+.sidebar-block--push {
+  margin-top: auto;
+  padding: 10px;
+}
+
+.main-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.main-content-scroll {
+  overflow-y: auto;
+  height: 100%;
+  padding: 20px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1500;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+.active {
+  /* sidebarButtonへ追加する状態class */
+}
+
+@media (max-width: 768px) {
+  .mobile-header {
+    display: flex;
+  }
+
+  /* モバイルヘッダー内ロゴの表示切替は HeaderLogo.module.css 側で [data-context="mobile-header"] を利用 */
+
+  .sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    background: rgba(30, 31, 34, 0.95);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* モバイルサイドバー内のロゴは非表示（上部ヘッダーに表示済み） */
+  .sidebar [data-header-logo] {
+    display: none;
+  }
+
+  .main-content {
+    margin-top: 56px;
+    height: calc(100vh - 56px);
+  }
+
+  .main-content-scroll {
+    padding: 16px;
+  }
+
+  table th,
+  table td {
+    white-space: nowrap;
+  }
+}
+
+/* =====================================================
+   Skyblue テーマ上書き
+   ===================================================== */
+
+:global([data-theme="skyblue"]) .sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(96, 165, 250, 0.26);
+}
+
+:global([data-theme="skyblue"]) .sidebar-button {
+  color: hsl(var(--theme-check-hue, 204) 51% 37%);
+}
+
+:global([data-theme="skyblue"]) .sidebar-button.active {
+  background: hsl(var(--theme-check-hue, 204) 88% 96%);
+  color: hsl(var(--theme-check-hue, 204) 64% 18%);
+  font-weight: 700;
+}
+
+:global([data-theme="skyblue"]) .sidebar-button:disabled,
+:global([data-theme="skyblue"]) .sidebar-button--disabled {
+  color: hsl(var(--theme-check-hue, 204) 24% 60%);
+  opacity: 1;
+}
+
+:global([data-theme="skyblue"]) .mobile-header {
+  background: #f8fcff;
+  border-bottom: 1px solid hsl(var(--theme-check-hue, 204) 82% 68% / 0.28);
+}
+
+:global([data-theme="skyblue"]) .menu-toggle {
+  background: var(--theme-check-accent, #2d8fd3);
+  color: #ffffff;
+}

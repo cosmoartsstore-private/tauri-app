@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "StellaRecord",
+  "version": "1.0.0",
+  "identifier": "com.cosmoartsstore.stellarecord",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; font-src 'self' data:; img-src 'self' asset: http://asset.localhost https: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420 ws://localhost:1430;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": ["THIRD_PARTY_LICENSES.txt"],
+    "publisher": "CosmoArtsStore",
+    "copyright": "Copyright (c) CosmoArtsStore",
+    "shortDescription": "VRChat ログの圧縮保管・解析・高速ビューア・ランチャー",
+    "longDescription": "StellaRecord は VRChat のログファイルを tar + zstd 形式で圧縮保管し、SQLite へ解析して検索・閲覧・関連アプリ連携を行えるローカル専用デスクトップアプリです。",
+    "windows": {
+      "nsis": {
+        "template": "windows/installer.nsi",
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": ["Japanese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

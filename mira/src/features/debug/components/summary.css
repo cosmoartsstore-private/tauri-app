@@ -1,0 +1,237 @@
+/* ===== Summary Overlay ===== */
+.summary-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgb(244 237 224 / 0%);
+  transition: background 0.6s;
+  pointer-events: none;
+}
+
+.summary-overlay.visible {
+  background: rgb(244 237 224 / 92%);
+  pointer-events: auto;
+}
+
+.summary-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ===== Petal (sakura / leaf / momiji) — swooping loop path ===== */
+.summary-petal {
+  position: absolute;
+  pointer-events: none;
+  line-height: 0;
+  animation:
+    petal-path var(--dur, 7s) linear forwards,
+    petal-spin var(--dur, 7s) linear forwards,
+    petal-wobble 1.2s ease-in-out infinite alternate;
+  will-change: transform, left, top;
+}
+
+@keyframes petal-path {
+  0% {
+    left: calc(100vw + 40px);
+    top: var(--start-y, 15vh);
+  }
+
+  15% {
+    left: 75vw;
+    top: var(--mid-y, 45vh);
+  }
+
+  30% {
+    left: calc(var(--loop-cx, 50vw) + var(--loop-r, 6vw));
+    top: var(--loop-y, 35vh);
+  }
+
+  42% {
+    left: var(--loop-cx, 50vw);
+    top: calc(var(--loop-y, 35vh) + var(--loop-r, 6vw));
+  }
+
+  54% {
+    left: calc(var(--loop-cx, 50vw) - var(--loop-r, 6vw));
+    top: var(--loop-y, 35vh);
+  }
+
+  66% {
+    left: var(--loop-cx, 50vw);
+    top: calc(var(--loop-y, 35vh) - var(--loop-r, 6vw));
+  }
+
+  80% {
+    left: 20vw;
+    top: var(--end-y, 70vh);
+  }
+
+  100% {
+    left: -60px;
+    top: var(--end-y, 70vh);
+  }
+}
+
+@keyframes petal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(var(--spin, 1080deg));
+  }
+}
+
+@keyframes petal-wobble {
+  from {
+    margin-top: calc(var(--wobble, 15px) * -0.5);
+  }
+
+  to {
+    margin-top: calc(var(--wobble, 15px) * 0.5);
+  }
+}
+
+/* ===== Snow — falls from top ===== */
+.summary-petal.snow {
+  animation:
+    snow-fall var(--dur, 7s) linear forwards,
+    snow-spin var(--dur, 7s) linear forwards,
+    snow-drift 2s ease-in-out infinite alternate;
+  left: var(--start-x, 50vw);
+  top: -30px;
+}
+
+@keyframes snow-fall {
+  from {
+    top: -30px;
+  }
+
+  to {
+    top: calc(100vh + 30px);
+  }
+}
+
+@keyframes snow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(var(--spin, 360deg));
+  }
+}
+
+@keyframes snow-drift {
+  from {
+    margin-left: calc(var(--drift, 20px) * -0.5);
+  }
+
+  to {
+    margin-left: calc(var(--drift, 20px) * 0.5);
+  }
+}
+
+/* ===== Summary Content ===== */
+.summary-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0%;
+  transition: opacity 0.8s 0.5s;
+  pointer-events: none;
+}
+
+.summary-overlay.visible .summary-content {
+  opacity: 100%;
+  pointer-events: auto;
+}
+
+.summary-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.summary-logo {
+  font-family: var(--logo-font);
+  font-size: 72px;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.summary-period {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.summary-stats {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+
+.summary-stat {
+  text-align: center;
+}
+
+.summary-stat-num {
+  /* Spotlight: ステータス数字を Cormorant italic で美術館キャプション調に。 */
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 48px;
+  color: var(--dusk-red);
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: var(--glow-warm-soft, 0 0 24px rgb(212 154 74 / 10%));
+}
+
+.summary-stat-label {
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.summary-message {
+  font-family: var(--content-font);
+  font-size: 20px;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+}
+
+.summary-close {
+  padding: 8px 24px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+@media (hover: hover) {
+  .summary-close:hover {
+    border-color: var(--dusk-orange);
+    color: var(--dusk-red);
+
+    /* Spotlight: 控えめな amber underline で温度感を加える。 */
+    box-shadow: 0 2px 0 -1px var(--accent-amber, var(--dusk-gold));
+  }
+}

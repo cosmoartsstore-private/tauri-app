@@ -1,0 +1,29 @@
+[package]
+name = "polaris"
+version = "1.0.0"
+description = "Polaris Background Monitor"
+authors.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+# `tauri-build` の `DEP_TAURI_DEV` と `tauri build --features tauri/custom-protocol`・NSIS 生成に必須（実行時は未使用）。
+tauri = { workspace = true }
+anyhow = "1.0.105"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+windows = { workspace = true, features = [
+    "Win32_System_Threading",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+winreg = { workspace = true }
+dirs = "7.0"

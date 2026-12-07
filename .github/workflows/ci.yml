@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (Biome, Tests, Build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+
+      - name: Biome check
+        run: npm run check
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run frontend tests
+        run: npm run test:fe
+
+      - name: Build frontend apps
+        run: npm run build:fe
+
+  rust:
+    name: Rust (${{ matrix.app }})
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: polaris
+            package: polaris
+            needs_node: false
+            stella_current_desktop: ""
+          - app: stellarecord
+            package: stella_record_ui
+            needs_node: true
+            stella_current_desktop: "1"
+          - app: mira
+            package: mira
+            needs_node: false
+            stella_current_desktop: ""
+          - app: stargazer
+            package: stargazer
+            needs_node: true
+            stella_current_desktop: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: matrix.needs_node
+        with:
+          node-version-file: ".node-version"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install npm dependencies (for native IPC probes)
+        if: matrix.needs_node
+        run: npm ci --ignore-scripts
+
+      - name: Setup Rust toolchain from rust-toolchain.toml
+        run: rustup show
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check rustfmt
+        run: cargo fmt -p ${{ matrix.package }} --check
+
+      - name: Clippy
+        run: cargo clippy --locked -p ${{ matrix.package }} --all-targets -- -D warnings
+
+      - name: Rust tests
+        env:
+          STELLA_NATIVE_USE_CURRENT_DESKTOP: ${{ matrix.stella_current_desktop }}
+        run: cargo test --locked -p ${{ matrix.package }} --all-targets -- --test-threads=1

@@ -1,0 +1,639 @@
+/* ========================================
+   CastManagementPage CSS Module
+   キャスト一覧、詳細プロフィール、連絡先編集を扱う。
+   ======================================== */
+
+.cast-list-item-name,
+.cast-list-item-group {
+  display: block;
+}
+
+.cast-list-item-group {
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cast-page-header-row {
+  flex-wrap: wrap;
+  --cast-shortcut-surface: #202225;
+  --cast-shortcut-button: #2b3038;
+  --cast-shortcut-button-hover: #353b45;
+}
+
+.cast-shortcut-group {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 6px 4px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--cast-shortcut-surface);
+}
+
+.cast-shortcut-group-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cast-shortcut-actions {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cast-shortcut-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--cast-shortcut-button);
+  color: var(--text-default);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.cast-shortcut-button:hover {
+  border-color: var(--accent-primary);
+  background: var(--cast-shortcut-button-hover);
+  color: var(--text-heading);
+}
+
+.cast-shortcut-button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.cast-header-status {
+  margin-left: auto;
+}
+
+:global([data-theme="skyblue"]) .cast-page-header-row {
+  --cast-shortcut-surface: #ffffff;
+  --cast-shortcut-button: #e7f2fb;
+  --cast-shortcut-button-hover: #d7eafb;
+}
+
+.cast-alias-section,
+.cast-group-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cast-alias-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cast-alias-hint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.cast-alias-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cast-alias-item,
+.cast-alias-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cast-alias-input,
+.cast-group-input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font-family: inherit;
+  font-size: 12px;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.cast-alias-input:focus,
+.cast-group-input:focus {
+  border-color: var(--accent-primary);
+  background: var(--surface-panel-muted);
+}
+
+.cast-group-input {
+  flex: none;
+  width: 100%;
+}
+
+.cast-group-section {
+  margin-bottom: 16px;
+}
+
+.cast-alias-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 72px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--button-secondary-bg);
+  color: var(--text-default);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cast-alias-add-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--button-secondary-hover-bg);
+}
+
+.cast-alias-add-btn:disabled,
+.cast-alias-input:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.cast-contact-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.cast-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cast-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cast-contact-input-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: 5px 8px;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  min-width: 0;
+}
+
+.cast-contact-input-wrap:focus-within {
+  background: var(--surface-panel-muted);
+  border-color: var(--accent-primary);
+}
+
+.cast-contact-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: #4b5563;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cast-contact-marker--external-chat {
+  background: #5865f2;
+}
+
+.cast-contact-marker--vrchat {
+  background: #ffffff;
+  color: #111111;
+}
+
+.cast-contact-marker--x {
+  background: #202225;
+}
+
+.cast-contact-marker--https {
+  background: var(--semantic-active-green);
+}
+
+.cast-contact-marker--text {
+  background: var(--semantic-danger-solid);
+}
+
+.cast-contact-input-wrap .cast-contact-input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-default);
+  font-size: 12px;
+  outline: none;
+  padding-left: 8px;
+}
+
+.cast-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cast-contact-btn--open {
+  background: var(--button-secondary-bg);
+  color: var(--text-link);
+}
+
+.cast-contact-btn--open:hover {
+  background: var(--button-secondary-hover-bg);
+}
+
+.cast-contact-btn:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.cast-contact-btn--open:disabled:hover {
+  background: var(--button-secondary-bg);
+}
+
+.cast-contact-btn--delete {
+  background: transparent;
+  color: var(--accent-danger);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cast-contact-btn--delete:hover {
+  background: transparent;
+  color: #ff5a5d;
+  opacity: 0.86;
+}
+
+.cast-contact-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  width: 100%;
+  padding: 9px;
+  border: 1px dashed var(--border-default);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cast-contact-add-btn:hover {
+  background: rgba(var(--theme-accent-rgb, 88, 101, 242), 0.06);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* ========================================
+   共通マスター詳細レイアウトのキャスト画面向け寸法
+   ======================================== */
+
+.cast-detail-layout {
+  --panel-height: calc(100vh - 270px);
+  --panel-min-height: 360px;
+}
+
+.cast-detail-layout .cast-panel-height {
+  max-height: 740px;
+}
+
+/* ========================================
+   キャスト管理 キャラクタープロフィール（縦1列）
+   ======================================== */
+
+/* 左写真 / 右プロフィール 2column */
+.cast-char-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 32%) 1fr;
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+/* 左column：写真 */
+.cast-char-photo-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 右column：プロフィール情報 */
+.cast-char-info-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 右column内：左揃え上書き */
+.cast-char-info-col .cast-char-name-input {
+  text-align: left;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+/* 2. 名前 ─ ゴーストinput、見出し風 */
+.cast-char-name-input {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-heading);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  width: 100%;
+  padding: 2px 6px;
+  margin-bottom: 8px;
+  outline: none;
+  font-family: inherit;
+  text-align: center;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+  box-sizing: border-box;
+}
+
+.cast-char-name-input:hover {
+  border-color: var(--border-default);
+}
+
+.cast-char-name-input:focus {
+  border-color: var(--accent-primary);
+  background: var(--surface-panel);
+}
+
+/* 3. 写真フレーム：左column内でポートレート */
+.cast-char-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+  isolation: isolate;
+}
+
+.cast-photo-input-hidden {
+  display: none;
+}
+
+.cast-char-photo-frame:hover {
+  border-color: var(--accent-primary);
+}
+
+.cast-char-photo-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--surface-panel);
+  image-rendering: auto;
+}
+
+.cast-char-photo-frame__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.cast-char-photo-frame__placeholder-icon {
+  opacity: 0.3;
+}
+
+.cast-char-photo-frame__placeholder-text {
+  font-size: 12px;
+}
+
+.cast-char-photo-frame__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: 12px;
+}
+
+.cast-char-photo-frame:hover .cast-char-photo-frame__overlay {
+  opacity: 1;
+}
+
+/* プロフィール内の区切りとメモ編集 */
+.cast-char-divider {
+  height: 1px;
+  background: var(--border-divider);
+  margin: 18px 0;
+  width: 100%;
+}
+
+.cast-char-memo-section {
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.cast-char-memo-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cast-char-memo-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 0;
+  transition:
+    color 0.12s,
+    background 0.12s;
+}
+
+.cast-char-memo-edit-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-default);
+}
+
+.cast-char-memo__text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  height: 132px;
+  min-height: 132px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-default);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  cursor: text;
+  transition: background 0.12s;
+}
+
+.cast-char-memo__text:hover {
+  background: var(--surface-hover);
+}
+
+.cast-char-memo__text--empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cast-char-memo__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 132px;
+  min-height: 132px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--accent-primary);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  word-break: break-word;
+  resize: none;
+}
+
+/* 7. 削除ボタン */
+.cast-char-delete-btn {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 24px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent-danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  align-self: stretch;
+}
+
+.cast-char-delete-btn:hover {
+  background: #c73c3f;
+}
+
+@media (max-width: 1100px) {
+  .cast-char-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cast-char-photo-col {
+    width: min(100%, 260px);
+  }
+}
+
+@media (max-width: 800px) {
+  .cast-detail-layout .cast-panel-height {
+    max-height: 500px;
+  }
+
+  .cast-shortcut-group {
+    order: 3;
+    width: 100%;
+  }
+
+  .cast-shortcut-actions {
+    flex-wrap: wrap;
+  }
+
+  .cast-header-status {
+    margin-left: 0;
+  }
+}

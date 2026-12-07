@@ -1,0 +1,69 @@
+/* =====================================================
+   HeaderLogo CSS Module
+   サイドバーとモバイルヘッダーのロゴ表示を扱う。
+   ===================================================== */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo__img {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+
+/* デフォルト(ダーク): フル白ロゴのみ表示 */
+.header-logo__img--full.header-logo__img--dark {
+  display: block;
+}
+.header-logo__img--full.header-logo__img--light {
+  display: none;
+}
+.header-logo__img--mobile {
+  display: none;
+}
+
+/* チェック(skyblue): フル黒ロゴに切り替え */
+:global([data-theme="skyblue"]) .header-logo__img--full.header-logo__img--dark {
+  display: none;
+}
+:global([data-theme="skyblue"]) .header-logo__img--full.header-logo__img--light {
+  display: block;
+}
+
+/* 親要素の data-context 属性に応じた上書き。 */
+
+/* モバイルヘッダー: フルロゴ非表示、モバイルロゴに切り替え */
+@media (max-width: 768px) {
+  :global([data-context="mobile-header"]) .header-logo__img--full {
+    /* biome-ignore lint/complexity/noImportantStyles: テーマ別のフルロゴ表示規則（詳細度0,3,0）をモバイルヘッダーで非表示へ上書きするため必要。 */
+    display: none !important;
+  }
+  /* ダーク(デフォルト): 白モバイルロゴ */
+  :global([data-context="mobile-header"]) .header-logo__img--mobile.header-logo__img--dark {
+    display: block;
+  }
+  /* チェック(skyblue): 黒モバイルロゴ */
+  :global([data-theme="skyblue"])
+    :global([data-context="mobile-header"])
+    .header-logo__img--mobile.header-logo__img--dark {
+    display: none;
+  }
+  :global([data-theme="skyblue"])
+    :global([data-context="mobile-header"])
+    .header-logo__img--mobile.header-logo__img--light {
+    display: block;
+  }
+
+  :global([data-context="mobile-header"]) .header-logo__img--mobile {
+    max-width: 140px;
+    transform: scale(1);
+  }
+}

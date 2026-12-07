@@ -1,0 +1,209 @@
+/* ========================================
+   MatchingPage 固有スタイル
+   ======================================== */
+
+.matching-result-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.matching-result-table th,
+.matching-result-table td {
+  border-right: 1px solid var(--border-default);
+}
+
+.matching-result-table th:last-child,
+.matching-result-table td:last-child {
+  border-right: none;
+}
+
+.matching-result-table tbody tr + tr td {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.matching-result-table__cast {
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  color: var(--text-heading);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.matching-result-table__table {
+  width: 132px;
+  min-width: 132px;
+  color: var(--text-heading);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.matching-result-table__seat {
+  width: 72px;
+  min-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matching-result-table__guest {
+  width: 220px;
+  min-width: 220px;
+  color: var(--text-heading);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.matching-result-table__id {
+  width: 160px;
+  min-width: 160px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.matching-result-table__matches {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.matching-table-result-table {
+  min-width: 920px;
+}
+
+.cast-result-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.score-summary-section {
+  margin-top: 16px;
+}
+
+.score-summary-description {
+  margin: 4px 0 0;
+}
+
+.score-summary-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-panel-muted);
+}
+
+.score-summary-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.score-summary-term {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.score-summary-count {
+  margin: auto 0 0;
+  padding-top: 4px;
+  color: var(--text-heading);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.score-warning {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(237, 66, 69, 0.14);
+  color: var(--text-danger);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .score-summary-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .score-summary-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+/* マッチング画面と処理手順の配置。 */
+
+.matching-screen {
+  padding: 0;
+  max-width: none;
+}
+
+.workflow-two-pane {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(420px, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.workflow-two-pane__main {
+  min-width: 0;
+}
+
+.workflow-two-pane__side {
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 1050px) {
+  .workflow-two-pane {
+    grid-template-columns: 1fr;
+  }
+  .workflow-two-pane__side {
+    position: static;
+  }
+}
+
+.workflow-section-header {
+  margin-bottom: 16px;
+}
+
+.workflow-section-header--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workflow-result-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.workflow-result-toolbar__filename {
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.workflow-result-toolbar .workflow-result-toolbar__filename {
+  margin-bottom: 0;
+}

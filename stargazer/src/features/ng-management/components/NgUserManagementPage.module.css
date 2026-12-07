@@ -1,0 +1,520 @@
+/* ========================================
+   NGユーザー管理ページ：リデザイン
+   ======================================== */
+
+.ng-page {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ng-page__section {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.ng-page__section-header {
+  margin-bottom: 20px;
+}
+
+.caution-section-header-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ng-page__section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0 0 4px 0;
+}
+
+.ng-page__section-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.ng-sub-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  margin-bottom: 0;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow-x: auto;
+}
+
+.ng-sub-tab {
+  min-width: 112px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.12s,
+    border-color 0.12s,
+    background 0.12s,
+    box-shadow 0.12s;
+  white-space: nowrap;
+}
+
+.ng-sub-tab:hover {
+  color: var(--text-default);
+  background: var(--surface-hover);
+}
+
+.ng-sub-tab-active {
+  color: var(--text-heading);
+  background: var(--surface-panel-muted);
+  border-color: rgba(255, 255, 255, 0.18);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ng-page__add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ng-page__add-row-spaced {
+  margin-bottom: 16px;
+}
+
+.ng-page__add-input--name {
+  flex: 1 1 120px;
+  min-width: 100px;
+}
+
+.ng-page__add-input--id {
+  flex: 2 1 220px;
+  min-width: 180px;
+}
+
+.ng-page__add-input--notes {
+  flex: 2 1 220px;
+  min-width: 180px;
+}
+
+/* 種別バッジ */
+.ng-page__badge {
+  display: inline-block;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+}
+
+.ng-page__badge--manual {
+  border-color: var(--border-default);
+  background-color: var(--surface-panel-muted);
+  color: var(--text-default);
+}
+
+.ng-page__badge--candidate {
+  border-color: transparent;
+  background-color: #466274;
+  color: #ffffff;
+}
+
+/* ========================================
+   要注意人物 候補
+   ======================================== */
+
+.caution-threshold-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.caution-threshold-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.caution-threshold-input {
+  width: 64px;
+  text-align: center;
+}
+
+.caution-candidate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caution-candidate-card {
+  display: grid;
+  grid-template-columns: 160px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-page);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.caution-candidate-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+}
+
+.caution-candidate-id {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.caution-candidate-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.caution-candidate-name-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-panel);
+  color: var(--text-default);
+  border: 1px solid var(--border-default);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.caution-candidate-noname {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.caution-candidate-casts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.caution-candidate-count-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.caution-candidate-add-btn {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+
+/* ========================================
+   NG管理 マスター詳細レイアウト
+   ======================================== */
+
+/* NG管理は inner tabs が追加で乗るためパネル高さをCSS変数で上書き */
+.ng-page {
+  --panel-height: calc(100vh - 308px);
+  --panel-min-height: 400px;
+}
+
+/* 左パネルのNGカウントバッジ */
+.ng-cast-list__count {
+  flex-shrink: 0;
+  min-width: 24px;
+  text-align: center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--accent-danger);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 右パネル：ヘッダー */
+.ng-detail-header {
+  margin-bottom: 14px;
+}
+
+/* 右パネル：空状態 */
+.ng-detail-empty {
+  padding: 32px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 右パネル：エントリー一覧 */
+.ng-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ng-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--surface-panel);
+  transition: background 0.1s;
+}
+
+.ng-detail-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ng-entry-details {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.8fr) minmax(220px, 1.2fr) auto;
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-divider);
+}
+
+.ng-entry-details--compact {
+  grid-template-columns: minmax(220px, 1fr) auto;
+}
+
+.ng-entry-details-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ng-entry-details-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ng-entry-details-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface-page);
+  color: var(--text-default);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+
+.ng-entry-details-textarea {
+  min-height: 52px;
+  resize: vertical;
+}
+
+.ng-entry-details-textarea:focus {
+  border-color: var(--accent-primary);
+  background: var(--surface-panel-muted);
+}
+
+.ng-entry-details-textarea:disabled {
+  opacity: 0.6;
+}
+
+.ng-entry-details-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 92px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--button-secondary-bg);
+  color: var(--text-default);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ng-entry-details-save:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--button-secondary-hover-bg);
+}
+
+.ng-entry-details-save:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ng-detail-item:hover {
+  background: var(--surface-hover);
+}
+
+.ng-link-button {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--surface-panel-muted);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.ng-link-button:hover {
+  border-color: var(--accent-primary);
+  color: var(--text-heading);
+  background: var(--surface-hover);
+}
+
+.ng-cast-grid__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ng-cast-grid__text-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-cast-grid__text-id {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ng-cast-grid__remove {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--accent-danger);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0 4px;
+  transition:
+    color 0.12s,
+    opacity 0.12s;
+}
+
+.ng-cast-grid__remove:hover {
+  color: #ff5a5d;
+  background: transparent;
+  opacity: 0.86;
+}
+
+/* サイドバー表示中に右パネルが狭くなる幅では、編集欄と保存状態を縦に並べる。 */
+@media (max-width: 1000px) {
+  .ng-entry-details {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .ng-entry-details-save {
+    width: 100%;
+  }
+}
+
+/* モバイル対応 */
+@media (max-width: 768px) {
+  .ng-page__section {
+    padding: 18px 16px;
+  }
+
+  .ng-page__add-row {
+    flex-direction: column;
+  }
+
+  .ng-page__add-input--name,
+  .ng-page__add-input--id,
+  .ng-page__add-input--notes {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ng-entry-details {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .caution-candidate-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .caution-candidate-casts {
+    justify-content: space-between;
+  }
+}
+
+/* ========================================
+   Skyblue テーマオーバーライド
+   ======================================== */
+
+:global([data-theme="skyblue"]) .caution-candidate-name-chip {
+  background-color: #c9e4f6;
+  color: #102b49;
+}

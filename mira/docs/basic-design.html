@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mira 基本設計書</title>
+  <style>
+    :root { --bg:#faf7f2; --panel:#ffffff; --ink:#2b211a; --muted:#6e5f54; --line:#e3d8cb; --accent:#8b4a2b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Yu Gothic UI","Meiryo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    header { background:var(--panel); border-bottom:1px solid var(--line); padding:28px 32px; }
+    main { max-width:1100px; margin:0 auto; padding:28px 24px 64px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    h2 { margin:36px 0 12px; font-size:20px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+    h3 { margin:20px 0 8px; font-size:16px; color:var(--accent); }
+    p { margin:8px 0; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:16px; }
+    .meta div, .screen, .note { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .label { font-size:12px; color:var(--muted); }
+    .value { font-weight:700; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); margin:12px 0; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; font-size:14px; }
+    th { background:#f3ece3; }
+    .layout { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:12px; }
+    .wireframe { font-family:Consolas,monospace; font-size:12px; background:#f7f2eb; border:1px dashed var(--line); border-radius:8px; padding:12px; white-space:pre; overflow:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mira 基本設計書</h1>
+    <p>画面構成、遷移、主要レイアウト、状態表示を外部設計レベルで定義する。</p>
+    <div class="meta">
+      <div><div class="label">Document</div><div class="value">docs/basic-design.html</div></div>
+      <div><div class="label">Target</div><div class="value">Mira</div></div>
+      <div><div class="label">Platform</div><div class="value">Windows / Tauri v2</div></div>
+      <div><div class="label">Status</div><div class="value">Public reference</div></div>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>1. Screen List</h2>
+      <table>
+        <thead><tr><th>Screen</th><th>Purpose</th><th>Primary Operations</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Home</td><td>週間タイムラインと日次フォーカスを表示する。</td><td>週移動、日選択、メモ編集、写真確認</td><td>src/features/home/components</td></tr>
+          <tr><td>Calendar</td><td>月単位で活動日、祝日、予定を表示する。</td><td>月移動、予定登録、予定編集、予定削除</td><td>src/features/calendar/components</td></tr>
+          <tr><td>Settings</td><td>表示、フォント、通知、StellaRecord 連携を設定する。</td><td>設定保存、表示時間帯設定、StellaRecord 登録・解除</td><td>src/features/settings/components</td></tr>
+          <tr><td>Snapshot Modal</td><td>四半期・年間レビューを表示する。</td><td>確認、閉じる（閉鎖時に既読化）</td><td>src/app/components/SnapshotModal.tsx</td></tr>
+          <tr><td>Photo Lightbox</td><td>日次写真を拡大表示する。</td><td>前後移動、閉じる</td><td>src/features/home/components/PhotoLightbox.tsx</td></tr>
+          <tr><td>Debug</td><td>開発用の状態を確認する。</td><td>DEV ビルドのみ表示</td><td>src/features/debug/components</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. Navigation Structure</h2>
+      <div class="note">上部ナビゲーションで Home / Calendar / Settings を切り替える（DEV ビルドでは Debug を追加）。Snapshot、Lightbox、起動時リマインダーカードは現在画面の上にオーバーレイ表示する。</div>
+      <pre class="wireframe">App Shell
+  ├─ Header navigation (Navbar)
+  │   ├─ Home
+  │   ├─ Calendar
+  │   └─ Settings (+ Debug in DEV)
+  ├─ Main page
+  │   ├─ Home (Weekly timeline / Day focus)
+  │   ├─ Calendar month view
+  │   └─ Settings
+  └─ Global overlays
+      ├─ Snapshot modal
+      ├─ Startup reminder card / Reminder toast
+      └─ Photo lightbox</pre>
+    </section>
+
+    <section>
+      <h2>3. Common Layout Rules</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>Header</td><td>アプリ名（Mira ロゴ）とページ切替タブ（Home / Calendar / Settings、DEV 時は Debug）を配置する。</td></tr>
+          <tr><td>Timeline lane</td><td>7 日分の訪問ブロック、予定ピン、時間軸を同じ座標系で描画する。</td></tr>
+          <tr><td>Day focus</td><td>左カラムにフォーカス中の縦レーンとズーム操作、右カラムに日付・メモ・めもきっと・滞在統計・同席ユーザー・コルクボード写真を配置する。</td></tr>
+          <tr><td>Modal / Overlay</td><td>Snapshot、Lightbox、カレンダー予定ポップアップ、起動時リマインダーカードを一時表示する。</td></tr>
+          <tr><td>Feedback</td><td>保存失敗、リマインダー通知、StellaRecord 接続状態はトーストまたは画面内状態で表示する。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Screen Layouts</h2>
+      <div class="layout">
+        <article class="screen">
+          <h3>Home: Weekly Timeline</h3>
+          <p>週単位の訪問履歴と予定ピンを表示する。</p>
+          <pre class="wireframe">┌ Sub header: week nav / today ────────┐
+├──────────────────────────────────────┤
+│ Mon │ Tue │ Wed │ Thu │ Fri │ Sat │ Sun
+│ visit blocks + event pins            │
+└──────────────────────────────────────┘</pre>
+        </article>
+        <article class="screen">
+          <h3>Home: Day Focus</h3>
+          <p>選択日のレーンと詳細（メモ・めもきっと・統計・写真）を左右 2 カラムで表示する。</p>
+          <pre class="wireframe">┌ Left: Focused lane ┬ Right: Day detail ─────────┐
+│ Selected day lane  │ Date label                 │
+│ visit blocks +     │ Memo editor + char count   │
+│ event pins         │ Memokitto sticker board    │
+│                    │ Stats (滞在 / 人物 / 写真) │
+│                    │ [Join 記録 on visit click] │
+│ Zoom controls      │ Corkboard photos           │
+└────────────────────┴────────────────────────────┘</pre>
+        </article>
+        <article class="screen">
+          <h3>Calendar</h3>
+          <p>月間の活動日、祝日、予定を一覧する。日付セルや予定タグのクリックでポップアップを開く。</p>
+          <pre class="wireframe">┌ Calendar header: month nav (‹ / ›) ──┐
+├ Weekday row                          ┤
+├ Month grid (click cell → .cal-popup) │
+│ day: visits / holidays / events      │
+└ Legend (.cal-legend)                 ┘</pre>
+        </article>
+        <article class="screen">
+          <h3>Settings</h3>
+          <p>表示・書体・通知・StellaRecord 連携の設定を自動保存で管理する。</p>
+          <pre class="wireframe">┌ Settings sections ───────────────────┐
+│ メモ書体                             │
+│ 表示（遷移演出・表示時間帯）         │
+│ メモ（最大文字数）                   │
+│ レビュー（スナップショット）         │
+│ リマインダー（既定分数・通知音）     │
+│ StellaRecord 連携（登録・解除）      │
+│ クレジット（制作者情報・外部リンク） │
+└──────────────────────────────────────┘</pre>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Modal and Dialog Layouts</h2>
+      <table>
+        <thead><tr><th>Modal</th><th>Trigger</th><th>Primary Content</th><th>Close Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Snapshot Modal</td><td>未読レビュー通知トーストのクリック</td><td>四半期/年間サマリー（封筒演出は DEV デバッグ画面のみ）</td><td>閉じるボタン・外側クリック・Esc（閉鎖時に既読化）</td></tr>
+          <tr><td>Photo Lightbox</td><td>写真サムネイルまたは +N クリック</td><td>画像、日付、対応訪問の時間帯・ワールド名</td><td>閉じるボタン・背景クリック・Esc</td></tr>
+          <tr><td>Calendar Popup</td><td>日付セル・予定タグ・+N 件クリック</td><td>予定追加・編集・詳細一覧（タイトル、日時、繰り返し、通知）および「この日を開く」遷移</td><td>保存・削除・キャンセル・外側クリック・Esc（入力欄）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. State and Feedback</h2>
+      <table>
+        <thead><tr><th>State</th><th>Display</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>StellaRecord disconnected</td><td>空状態、再接続ボタン</td><td>get_startup_info</td></tr>
+          <tr><td>Startup reminders</td><td>起動時リマインダーカード</td><td>get_startup_info</td></tr>
+          <tr><td>Memo saving</td><td>自動保存（失敗時のみトースト表示）</td><td>save_day_memo</td></tr>
+          <tr><td>Reminder firing</td><td>トースト、チャイム</td><td>reminder polling</td></tr>
+          <tr><td>Snapshot pending</td><td>未読レビュー通知トースト</td><td>get_startup_info</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

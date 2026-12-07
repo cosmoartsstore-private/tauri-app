@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Rust & Tauri build outputs
+target/
+**/src-tauri/gen/
+
+# Frontend build & test outputs
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Local agent & audit workspaces
+.agents/
+.AgentWorkSpace/
+.yomiyasu/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.sw?
+
+# Local installer artifacts
+*.exe
+*.msi

@@ -1,0 +1,369 @@
+.root {
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--gap-lg);
+  height: calc(100vh - var(--nav-height) - 2 * var(--content-pad) - 105px);
+  min-height: 400px;
+}
+
+.sidebar {
+  padding: 1rem;
+  overflow-y: auto;
+  border-radius: var(--card-radius);
+  background: var(--db-sidebar-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebarTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.sidebarLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.nameToggle {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nameToggle:hover {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.sidebarEmpty {
+  margin-bottom: 0.8rem;
+  color: var(--text-dim);
+  font-size: 0.84rem;
+}
+
+.tableList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.tableItem {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tableItem:hover:not(.tableItemActive) {
+  background: var(--accent-soft);
+}
+
+.tableItemActive {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+.tableItemLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+
+.sidebarDivider {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 0.6rem 0 0.2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0.3rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--db-content-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.contentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--db-content-header-bg);
+}
+
+.headerDesc {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.headerMeta {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.contentHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.contentHeading h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.pagination > button {
+  padding: 0.45rem 0.7rem;
+  min-width: 2rem;
+  border-radius: 10px;
+}
+
+.paginationInfo {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  white-space: nowrap;
+  min-width: 4rem;
+  text-align: center;
+}
+
+.tableWrap {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: auto;
+  scrollbar-color: var(--db-scrollbar-thumb) var(--db-scrollbar-track);
+}
+
+.tableWrap::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.tableWrap::-webkit-scrollbar-thumb {
+  background: var(--db-scrollbar-thumb);
+  border-radius: 5px;
+}
+
+.tableWrap::-webkit-scrollbar-track {
+  background: var(--db-scrollbar-track);
+}
+
+.tableWrap::-webkit-scrollbar-corner {
+  background: var(--db-scrollbar-track);
+}
+
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.table {
+  min-width: max-content;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.8rem 1.1rem;
+  background: var(--db-table-head-bg);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.82rem;
+  border-right: 1px solid var(--db-table-head-border);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.75rem 1.1rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  border-right: 1px solid var(--db-table-cell-border);
+  vertical-align: top;
+  user-select: text;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--db-table-row-border);
+  transition: background 0.15s;
+}
+
+.table tbody tr:hover {
+  background: var(--db-table-row-hover-bg);
+}
+
+.empty {
+  padding: 4rem;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.table .sortableHeader {
+  padding: 0;
+  user-select: none;
+}
+
+.sortButton {
+  width: 100%;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  background: var(--db-table-head-bg);
+  filter: brightness(1.1);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.sortButton:hover .sortArrow {
+  opacity: 0.5;
+}
+
+.columnLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.sortArrow {
+  font-size: 0.6rem;
+  opacity: 0.15;
+  color: var(--text-dim);
+  transition: opacity 0.15s;
+}
+
+.sortArrowActive {
+  opacity: 1;
+  color: var(--accent);
+}
+
+@media (width <= 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .sidebar {
+    max-height: 280px;
+  }
+
+  .content {
+    min-height: 400px;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination {
+    justify-content: center;
+  }
+}
+
+@media (width <= 640px) {
+  .sidebar {
+    max-height: 200px;
+    padding: 0.75rem;
+    border-radius: var(--card-radius);
+  }
+
+  .contentHeader {
+    padding: 0.75rem 1rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .table .sortableHeader {
+    padding: 0;
+  }
+
+  .sortButton {
+    padding: 0.55rem 0.75rem;
+  }
+}

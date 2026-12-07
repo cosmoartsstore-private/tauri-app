@@ -1,0 +1,130 @@
+:root {
+  --font-sans: "M PLUS 1 Variable", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+  --font-log: "Cascadia Mono", "Consolas", "SF Mono", monospace;
+
+  /* FHDスケーリング変数 */
+  --nav-height: 64px;
+  --content-max: 1280px;
+  --content-pad: 2.5rem;
+  --card-pad: 2rem;
+  --card-radius: 28px;
+  --gap-base: 1.25rem;
+  --gap-lg: 2rem;
+}
+
+.stella-record-root {
+  /* テーマ間で不変のセマンティックトークン。 */
+  --danger: #ef4444;
+  --btn-primary-shadow: none;
+  --btn-primary-hover-shadow: none;
+  --terminal-world: #7db8f4;
+  --terminal-notification: #f3d46d;
+  --terminal-player-join: #80d3ae;
+  --terminal-player-left: #b3d994;
+  --terminal-video: #c4aae3;
+  --terminal-photo: #e2bf94;
+  --terminal-warning: #f7ae70;
+  --terminal-error: #f48888;
+  --terminal-highlight-text: #fff;
+
+  /* 共有スタイルへ渡すエイリアス。 */
+  --sr-shared-body-background: var(--bg-gradient);
+  --sr-shared-body-color: var(--text-main);
+}
+
+/* ─── リセット ─────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--sr-shared-body-background);
+  color: var(--sr-shared-body-color);
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+#root {
+  height: 100%;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.disable-transitions,
+.disable-transitions *,
+.disable-transitions *::before,
+.disable-transitions *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: テーマ切替時のチラつき防止のため、子孫を含む全要素のトランジションを強制的に無効化する。 */
+  transition: none !important;
+}
+
+button {
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    opacity 0.2s;
+}
+
+/* ─── アイコンSVG（グローバル、StellaIcon用） ─── */
+
+.icon-svg {
+  width: 28px;
+  height: 28px;
+  fill: currentcolor;
+  transition: transform 0.3s;
+}
+
+/* ─── FHD+レスポンシブ調整 ─────────────────────── */
+
+@media (width >= 1600px) {
+  :root {
+    --content-max: 1440px;
+    --content-pad: 3rem;
+    --card-pad: 2.25rem;
+    --gap-lg: 2.25rem;
+  }
+}
+
+@media (width >= 1920px) {
+  :root {
+    --content-max: 1600px;
+    --content-pad: 3.5rem;
+  }
+}
+
+@media (width <= 1024px) {
+  :root {
+    --content-pad: 1.25rem;
+    --card-pad: 1.25rem;
+    --card-radius: 20px;
+    --gap-lg: 1.25rem;
+  }
+}
+
+@media (width <= 640px) {
+  :root {
+    --content-pad: 0.75rem;
+    --card-pad: 1rem;
+    --card-radius: 16px;
+    --gap-base: 1rem;
+    --gap-lg: 1rem;
+  }
+}
